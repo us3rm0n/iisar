@@ -31,6 +31,8 @@ cambios en el panel del dueño.
 
 **Inicio**
 
+- Mobile first: se diseña primero para el teléfono; los productos van en dos columnas compactas
+  desde 320 px y en tres en pantallas grandes.
 - Con texto o filtros: sección «Productos y servicios» encima de «Negocios activos». Si no hay
   productos, la sección no aparece.
 - Sin búsqueda: igual que hoy.

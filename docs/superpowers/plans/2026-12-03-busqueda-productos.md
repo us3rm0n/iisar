@@ -33,10 +33,12 @@
 ### Task 1: Funciones de búsqueda en la base
 
 **Files:**
+
 - Create: `supabase/migrations/20261203000001_search_functions.sql`
 - Test: `supabase/tests/search.sql`
 
 **Interfaces:**
+
 - Produces:
   - `public.search_products(p_q text default '', p_provincia uuid default null, p_ciudad text default '', p_categoria uuid default null) returns setof public.products_services`
   - `public.search_businesses(` mismos parámetros `) returns setof public.businesses`
@@ -54,6 +56,7 @@ git commit -m "docs: design and plan for product search"
 Todo dentro de `begin; … rollback;`. Crea dos usuarios en `auth.users` (el trigger crea sus perfiles; un negocio por cuenta). Todos los textos llevan el prefijo `zz` para no chocar con datos locales.
 
 Datos:
+
 - Negocio `A`: `activo`, nombre `Zz Fonda`, ciudad `Zzmantá`, provincia `manabi`, categoría `gastronomia`, sin descripción.
 - Negocio `B`: `pausado`, nombre `Zzcafé Oculto`.
 - Productos de `A`: `Zzcafé de altura` (`created_at` 2026-01-01, sin descripción); `Postre` con descripción `hecho con zzcafe` (2026-02-01); `Zz100% jugo`; `Zz1000 jugo`; 30 llamados `Zzlimite <n>`.
@@ -106,22 +109,39 @@ git commit -m "feat(search): accent-insensitive search functions"
 ### Task 2: Datos de la búsqueda y carga del inicio
 
 **Files:**
+
 - Create: `src/lib/search/results.ts`
 - Modify: `src/routes/(app)/+page.server.ts`
 - Test: `src/lib/search/results.spec.ts`, `src/routes/(app)/page-load.spec.ts` (sin prefijo `+`: SvelteKit lo reserva)
 
 **Interfaces:**
+
 - Consumes: las funciones RPC de la Task 1.
 - Produces, en `results.ts`:
 
 ```ts
-export type SearchArgs = { q: string; provinciaId: string | null; ciudad: string; categoriaId: string | null };
-export type ProductResult = {
-	id: string; nombre: string; precio_estimado: number | null; moneda: string;
-	imagen_url: string | null; negocio: { slug: string; nombre: string; ciudad: string | null };
+export type SearchArgs = {
+	q: string;
+	provinciaId: string | null;
+	ciudad: string;
+	categoriaId: string | null;
 };
-export function searchBusinesses(client: SupabaseClient, args: SearchArgs): Promise<{ businesses: Business[]; error: string | null }>;
-export function searchProducts(client: SupabaseClient, args: SearchArgs): Promise<{ products: ProductResult[]; failed: boolean }>;
+export type ProductResult = {
+	id: string;
+	nombre: string;
+	precio_estimado: number | null;
+	moneda: string;
+	imagen_url: string | null;
+	negocio: { slug: string; nombre: string; ciudad: string | null };
+};
+export function searchBusinesses(
+	client: SupabaseClient,
+	args: SearchArgs
+): Promise<{ businesses: Business[]; error: string | null }>;
+export function searchProducts(
+	client: SupabaseClient,
+	args: SearchArgs
+): Promise<{ products: ProductResult[]; failed: boolean }>;
 export function formatPrice(precio: number | null, moneda: string): string | null;
 ```
 
@@ -175,10 +195,12 @@ git commit -m "feat(search): load matching products on the home page"
 ### Task 3: Tarjetas de producto en el inicio
 
 **Files:**
+
 - Create: `src/lib/components/product-result-card.svelte`
 - Modify: `src/routes/(app)/+page.svelte`, `AGENTS.md` (párrafo «Búsqueda» y conteo de tests)
 
 **Interfaces:**
+
 - Consumes: `ProductResult`, `formatPrice`, `data.products`, `data.productsFailed`.
 
 - [ ] **Step 1: Crear `product-result-card.svelte`**
@@ -203,6 +225,7 @@ Expected: todo pasa.
 - [ ] **Step 5: Verificar en el navegador con datos temporales**
 
 Con un script SQL en el directorio temporal, insertar un negocio activo con dos productos (`Café de altura` con foto y precio, `Tostado` sin foto ni precio) y arrancar `pnpm dev`. Comprobar:
+
 - `/?q=cafe` muestra la tarjeta con foto y precio, y su enlace abre el catálogo.
 - Un texto que coincide en nombre y en descripción lista primero el de nombre (confirma que el orden de la función sobrevive a la respuesta de la API).
 - `/?q=tostado` muestra el recuadro sin foto y no muestra «No hay resultados».

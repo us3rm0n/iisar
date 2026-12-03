@@ -162,7 +162,7 @@
 	<div class="mx-auto flex max-w-2xl flex-col items-center text-center">
 		<Badge
 			variant="outline"
-			class="mb-4 inline-flex items-center gap-1.5 border-border bg-background/80 px-3 py-1 text-caption font-medium backdrop-blur-xs"
+			class="mb-4 inline-flex h-auto max-w-full items-center gap-1.5 border-border bg-background/80 px-3 py-1 text-caption font-medium whitespace-normal backdrop-blur-xs"
 		>
 			<Sparkles class="size-3.5 text-foreground" aria-hidden="true" />
 			Directorio comercial & guía geográfica de Ecuador
