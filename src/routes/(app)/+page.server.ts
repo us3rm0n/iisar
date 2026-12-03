@@ -1,6 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import { getAnonSupabase } from '$lib/supabase/helpers';
-import { buildSearchHref, parseFilters } from '$lib/search/filters';
+import { buildSearchHref, hasActiveFilters, parseFilters } from '$lib/search/filters';
+import { searchBusinesses, searchProducts } from '$lib/search/results';
 import { canonicalizePlaceQuery } from '$lib/search/intent';
 import { toIlikePattern } from '$lib/search/ilike';
 import { buildPlaceIndex } from '$lib/search/places';
@@ -43,42 +44,29 @@ export const load: PageServerLoad = async ({ url, parent }) => {
 		provinciasError
 	);
 
-	let query = supabase
-		.from('businesses')
-		.select('id,nombre,slug,tipo,descripcion,ciudad,category_id, categories(nombre,slug)')
-		.eq('estado', 'activo')
-		.order('created_at', { ascending: false })
-		.limit(20);
-
-	if (categoria) {
-		const cat = categories.find((c) => c.slug === categoria);
-		if (cat) query = query.eq('category_id', cat.id);
-	}
-
-	if (provinciaId) query = query.eq('provincia_id', provinciaId);
-
-	const ciudadPattern = toIlikePattern(ciudad);
-	if (ciudadPattern) query = query.ilike('ciudad', `%${ciudadPattern}%`);
-
-	const qPattern = toIlikePattern(q);
-	if (qPattern) {
-		// pg_trgm ilike simple para MVP; luego migrar a tsvector
-		query = query.or(
-			`nombre.ilike.%${qPattern}%,descripcion.ilike.%${qPattern}%,ciudad.ilike.%${qPattern}%`
-		);
-	}
-
 	// A text filter made only of punctuation cannot match anything: ignoring it would list every
 	// business under a chip that says the list is filtered.
-	const unusableTextFilter =
-		(ciudad !== '' && ciudadPattern === '') || (q !== '' && qPattern === '');
+	const unusableTextFilter = [ciudad, q].some((text) => text !== '' && toIlikePattern(text) === '');
 
-	// Slug desconocido o filtro irresoluble: no ejecutar la query como si no
-	// hubiera filtro, no hay nada que listar.
-	const { data: businesses, error: businessesError } =
-		provinciaProblem || unusableTextFilter ? { data: [], error: null } : await query;
+	// Slug desconocido o filtro irresoluble: no buscar como si no hubiera filtro,
+	// no hay nada que listar.
+	const nothingToList = Boolean(provinciaProblem) || unusableTextFilter;
+	const args = {
+		q,
+		provinciaId,
+		ciudad,
+		categoriaId: categories.find((c) => c.slug === categoria)?.id ?? null
+	};
 
-	if (businessesError) throw error(500, 'No se pudieron cargar los negocios');
+	// Products only show up for a search; the plain home stays a list of businesses.
+	const [found, productSearch] = await Promise.all([
+		nothingToList ? { businesses: [], error: null } : searchBusinesses(supabase, args),
+		nothingToList || !hasActiveFilters(filters)
+			? { products: [], failed: false }
+			: searchProducts(supabase, args)
+	]);
+
+	if (found.error) throw error(500, 'No se pudieron cargar los negocios');
 
 	// Guide for the province card: the excerpt is best effort and never breaks the page.
 	const guideProvincia = provinciaId ? provincias.find((p) => p.id === provinciaId) : undefined;
@@ -106,6 +94,8 @@ export const load: PageServerLoad = async ({ url, parent }) => {
 		ciudad,
 		guide,
 		provinciaProblem,
-		businesses: businesses ?? []
+		businesses: found.businesses,
+		products: productSearch.products,
+		productsFailed: productSearch.failed
 	};
 };
