@@ -13,7 +13,12 @@ const searchOptions = {
 	provinciasError: false
 };
 
-type Data = { businesses: unknown[]; products: unknown[]; productsFailed: boolean };
+type Data = {
+	businesses: unknown[];
+	products: unknown[];
+	productsFailed: boolean;
+	searching: boolean;
+};
 
 async function run(path: string): Promise<Data> {
 	const event = {
@@ -24,6 +29,7 @@ async function run(path: string): Promise<Data> {
 }
 
 const noFilters = { q: '', provinciaId: null, ciudad: '', categoriaId: null };
+const manyProducts = Array.from({ length: 12 }, (_, i) => ({ id: `p${i}` }));
 
 beforeEach(() => {
 	vi.mocked(searchBusinesses)
@@ -33,11 +39,24 @@ beforeEach(() => {
 });
 
 describe('home load', () => {
-	it('does not search products without filters', async () => {
+	it('shows the 8 newest products without a search', async () => {
+		vi.mocked(searchProducts).mockResolvedValue({ products: manyProducts as never, failed: false });
 		const data = await run('/');
-		expect(searchProducts).not.toHaveBeenCalled();
-		expect(searchBusinesses).toHaveBeenCalled();
-		expect(data).toMatchObject({ businesses, products: [], productsFailed: false });
+		expect(searchProducts).toHaveBeenCalledWith(expect.anything(), noFilters);
+		expect(data.products).toEqual(manyProducts.slice(0, 8));
+		expect(data.searching).toBe(false);
+	});
+
+	it('keeps every product found by a search', async () => {
+		vi.mocked(searchProducts).mockResolvedValue({ products: manyProducts as never, failed: false });
+		const data = await run('/?q=uniforme');
+		expect(data.products).toHaveLength(12);
+		expect(data.searching).toBe(true);
+	});
+
+	it('hides a product failure on the plain home', async () => {
+		vi.mocked(searchProducts).mockResolvedValue({ products: [], failed: true });
+		expect(await run('/')).toMatchObject({ businesses, products: [], productsFailed: false });
 	});
 
 	it('searches products and businesses with the text', async () => {
@@ -70,5 +89,6 @@ describe('home load', () => {
 		expect(searchProducts).not.toHaveBeenCalled();
 		expect(searchBusinesses).not.toHaveBeenCalled();
 		expect(data).toMatchObject({ businesses: [], products: [] });
+		expect(data.searching).toBe(true);
 	});
 });

@@ -33,7 +33,7 @@ export async function searchBusinesses(
 ): Promise<{ businesses: Business[]; error: string | null }> {
 	const { data, error } = await client
 		.rpc('search_businesses', rpcParams(args))
-		.select('id,nombre,slug,tipo,descripcion,ciudad,category_id, categories(nombre,slug)');
+		.select('id,nombre,slug,tipo,descripcion,ciudad,logo_url,category_id, categories(nombre,slug)');
 	if (error) return { businesses: [], error: error.message };
 	return { businesses: (data ?? []) as unknown as Business[], error: null };
 }

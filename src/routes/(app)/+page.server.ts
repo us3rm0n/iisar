@@ -11,10 +11,13 @@ import { fetchProvinceBody } from '$lib/content/provincia-contenido';
 import { resolveProvinciaFilter } from '$lib/utils/provincia-filter';
 import type { PageServerLoad } from './$types';
 
+const HOME_PRODUCTS = 8;
+
 export const load: PageServerLoad = async ({ url, parent }) => {
 	// Same parsing as the header panel prefill, so both agree on what counts as a filter.
 	const filters = parseFilters(url.searchParams);
 	const { q, categoria, provincia, ciudad } = filters;
+	const searching = hasActiveFilters(filters);
 
 	// Categories and provinces come from the layout (header search panel): no duplicate queries.
 	const {
@@ -58,12 +61,9 @@ export const load: PageServerLoad = async ({ url, parent }) => {
 		categoriaId: categories.find((c) => c.slug === categoria)?.id ?? null
 	};
 
-	// Products only show up for a search; the plain home stays a list of businesses.
 	const [found, productSearch] = await Promise.all([
 		nothingToList ? { businesses: [], error: null } : searchBusinesses(supabase, args),
-		nothingToList || !hasActiveFilters(filters)
-			? { products: [], failed: false }
-			: searchProducts(supabase, args)
+		nothingToList ? { products: [], failed: false } : searchProducts(supabase, args)
 	]);
 
 	if (found.error) throw error(500, 'No se pudieron cargar los negocios');
@@ -87,7 +87,9 @@ export const load: PageServerLoad = async ({ url, parent }) => {
 		};
 	}
 
+	// The plain home only showcases the newest products, so a failure there is not worth a warning.
 	return {
+		searching,
 		q,
 		categoria,
 		provincia,
@@ -95,7 +97,7 @@ export const load: PageServerLoad = async ({ url, parent }) => {
 		guide,
 		provinciaProblem,
 		businesses: found.businesses,
-		products: productSearch.products,
-		productsFailed: productSearch.failed
+		products: searching ? productSearch.products : productSearch.products.slice(0, HOME_PRODUCTS),
+		productsFailed: searching && productSearch.failed
 	};
 };

@@ -78,7 +78,9 @@ describe('searchBusinesses', () => {
 			{ method: 'rpc', args: ['search_businesses', params] },
 			{
 				method: 'select',
-				args: ['id,nombre,slug,tipo,descripcion,ciudad,category_id, categories(nombre,slug)']
+				args: [
+					'id,nombre,slug,tipo,descripcion,ciudad,logo_url,category_id, categories(nombre,slug)'
+				]
 			}
 		]);
 	});
