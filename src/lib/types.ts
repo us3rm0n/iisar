@@ -27,6 +27,9 @@ export type Business = {
 	bio: string | null;
 	vision: string | null;
 	mision: string | null;
+	/** Texto libre, una línea por renglón (ver `textLines`). */
+	horario?: string | null;
+	condiciones?: string | null;
 	ciudad: string | null;
 	contacto: string | null;
 	estado: string;
@@ -77,6 +80,14 @@ export type BusinessStat = {
 
 /** Diferenciador de la banda "por qué elegirnos": número + título + descripción. */
 export type BusinessHighlight = {
+	id: string;
+	titulo: string;
+	descripcion: string;
+	orden: number;
+};
+
+/** Paso para hacer un pedido: número + título + descripción. */
+export type BusinessStep = {
 	id: string;
 	titulo: string;
 	descripcion: string;

@@ -40,6 +40,14 @@ export function landingTitle(
 	return `${nombre} — ${categoryName ?? tipoLabel(tipo)} | IISAR`;
 }
 
+/** Lines of a free-text field (opening hours, terms), without blank ones. */
+export function textLines(text: string | null | undefined): string[] {
+	return (text ?? '')
+		.split('\n')
+		.map((line) => line.trim())
+		.filter(Boolean);
+}
+
 /** Per-product CTA: the message already names the product, so WhatsApp opens prefilled. */
 export function productInquiryLink(
 	contacto: string | null | undefined,

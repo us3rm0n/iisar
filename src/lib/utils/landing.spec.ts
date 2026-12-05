@@ -5,7 +5,8 @@ import {
 	heroEyebrow,
 	landingTitle,
 	locationLabel,
-	productInquiryLink
+	productInquiryLink,
+	textLines
 } from './landing';
 
 describe('catalogTitle', () => {
@@ -72,5 +73,19 @@ describe('productInquiryLink', () => {
 
 	it('is null without a usable number, so the CTA is hidden', () => {
 		expect(productInquiryLink(null, 'Café', 'Café Sol')).toBeNull();
+	});
+});
+
+describe('textLines', () => {
+	it('splits free text into trimmed, non-empty lines', () => {
+		expect(textLines(' Lunes a viernes \r\n\n  Sábados  \n')).toEqual([
+			'Lunes a viernes',
+			'Sábados'
+		]);
+	});
+
+	it('is empty when there is nothing to show, so the view can hide the block', () => {
+		expect(textLines(null)).toEqual([]);
+		expect(textLines('   ')).toEqual([]);
 	});
 });
