@@ -3,6 +3,7 @@
 	import { Button } from '$lib/components/ui/button';
 	import { Badge } from '$lib/components/ui/badge';
 	import HomeHero from '$lib/components/home-hero.svelte';
+	import RegionGrid from '$lib/components/home/region-grid.svelte';
 	import BusinessCard from '$lib/components/business-card.svelte';
 	import ProductResultCard from '$lib/components/product-result-card.svelte';
 	import { Card, CardContent } from '$lib/components/ui/card';
@@ -44,7 +45,7 @@
 		provincias={data.searchOptions.provincias}
 		ciudades={data.searchOptions.ciudades}
 		currentQ={data.q}
-		hasActiveFilters={chips.length > 0}
+		currentCategoria={data.categoria}
 	/>
 
 	{#if chips.length > 0}
@@ -172,5 +173,11 @@
 				</ul>
 			{/if}
 		</section>
+	{/if}
+
+	{#if !data.searching}
+		<div class="mt-10">
+			<RegionGrid />
+		</div>
 	{/if}
 </div>
