@@ -33,10 +33,12 @@
 ### Task 1: WhatsApp con celulares en formato local
 
 **Files:**
+
 - Modify: `src/lib/utils/whatsapp.ts`
 - Test: `src/lib/utils/whatsapp.spec.ts`
 
 **Interfaces:**
+
 - Produces: `waLink(contacto: string | null | undefined, message?: string): string | null` (misma firma).
 
 - [ ] **Step 1: Crear la rama y guardar los documentos**
@@ -78,11 +80,13 @@ Las pruebas actuales que esperan `https://wa.me/0991234567` pasan a esperar `htt
 ### Task 2: Datos de pasos, horario y condiciones
 
 **Files:**
+
 - Create: `supabase/migrations/20261204000001_business_steps_hours.sql`, `supabase/tests/business-steps.sql`
 - Modify: `src/lib/types.ts`, `src/lib/utils/landing.ts`, `src/routes/(negocio)/negocio/[slug]/+page.server.ts`
 - Test: `src/lib/utils/landing.spec.ts`, `src/routes/(negocio)/negocio/[slug]/page-load.spec.ts`
 
 **Interfaces:**
+
 - Produces:
   - tabla `public.business_steps(id uuid, business_id uuid, titulo text not null, descripcion text not null, orden int not null default 0)`
   - columnas `businesses.horario text`, `businesses.condiciones text`
@@ -94,6 +98,7 @@ Las pruebas actuales que esperan `https://wa.me/0991234567` pasan a esperar `htt
 - [ ] **Step 1: Escribir la prueba SQL**
 
 `begin; … rollback;`, con la estructura de `supabase/tests/search.sql`: dos usuarios, un negocio `activo` y uno `pausado` (prefijo `zz`), un paso en cada uno, creados como `postgres`. Después comprobar:
+
 - como `anon`: se ve 1 de los dos pasos `zz`; un `insert` falla.
 - como `authenticated` con `set local request.jwt.claims` del dueño del negocio activo, sin suscripción: `insert` falla.
 - con una suscripción `aprobada` vigente (insertada como `postgres`): el mismo `insert` funciona.
@@ -119,6 +124,7 @@ expect(textLines('   ')).toEqual([]);
 ```
 
 `page-load.spec.ts` (con `vi.mock('$lib/supabase/helpers')` y un cliente encadenable falso por tabla):
+
 - devuelve `steps` leídos de `business_steps` con `select('id,titulo,descripcion,orden')`, filtrados por `business_id` y ordenados por `orden`.
 - el `select` de `businesses` incluye `horario,condiciones`.
 - si falla `business_steps`: `steps: []`, `console.error` llamado, sin lanzar.
@@ -137,10 +143,12 @@ expect(textLines('   ')).toEqual([]);
 ### Task 3: Secciones nuevas en la página de negocio
 
 **Files:**
+
 - Create: `src/lib/components/negocio/steps-section.svelte`, `src/lib/components/negocio/hours-section.svelte`
 - Modify: `src/routes/(negocio)/negocio/[slug]/+page.svelte`, `AGENTS.md`
 
 **Interfaces:**
+
 - Consumes: `data.steps: BusinessStep[]`, `business.horario`, `business.condiciones`, `textLines`, `padOrdinal`.
 - Produces: `StepsSection` (prop `steps: BusinessStep[]`), `HoursSection` (props `horario: string[]`, `condiciones: string[]`).
 
@@ -161,9 +169,11 @@ expect(textLines('   ')).toEqual([]);
 ### Task 4: Contenido de Costurería Dianita
 
 **Files:**
+
 - Create: `supabase/data/costureria-dianita.sql`
 
 **Interfaces:**
+
 - Consumes: la tabla y columnas de la Task 2.
 
 - [ ] **Step 1: Escribir el script**
@@ -172,19 +182,19 @@ Una transacción. Busca el negocio por `slug in ('dianisport-macas','costureria-
 
 Textos: los del spec. Descripciones que el spec no fija:
 
-| Elemento | Descripción |
-|---|---|
-| Uniforme de fútbol | Confeccionado a medida, con nombres, números y escudo de tu equipo. |
-| Uniforme de básquet | Prendas a la medida de tu equipo, con tus colores y numeración. |
-| Uniforme de vóley | Diseño personalizado con los colores y la identidad de tu equipo. |
-| Uniforme de atletismo | Prendas ligeras confeccionadas según tus tallas y colores. |
-| Uniforme corporativo | Uniformes deportivos para empresas e instituciones, con tu logo. |
-| Personalización total | Cada uniforme se diseña a medida y refleja la identidad de tu equipo o institución. |
-| Calidad artesanal | Supervisamos cada etapa para asegurar durabilidad y buen acabado. |
-| Asesoría en diseño | Te orientamos en colores, tipografías y escudos sin costo adicional. |
-| Entrega en 7 a 10 días | Planificamos tu pedido para entregarlo a tiempo. |
-| Precios accesibles | Entre $25 y $45 según el diseño, con descuentos desde 10 unidades. |
-| Calificación artesanal JNDA | La Junta Nacional de Defensa del Artesano avala nuestro trabajo. |
+| Elemento                    | Descripción                                                                         |
+| --------------------------- | ----------------------------------------------------------------------------------- |
+| Uniforme de fútbol          | Confeccionado a medida, con nombres, números y escudo de tu equipo.                 |
+| Uniforme de básquet         | Prendas a la medida de tu equipo, con tus colores y numeración.                     |
+| Uniforme de vóley           | Diseño personalizado con los colores y la identidad de tu equipo.                   |
+| Uniforme de atletismo       | Prendas ligeras confeccionadas según tus tallas y colores.                          |
+| Uniforme corporativo        | Uniformes deportivos para empresas e instituciones, con tu logo.                    |
+| Personalización total       | Cada uniforme se diseña a medida y refleja la identidad de tu equipo o institución. |
+| Calidad artesanal           | Supervisamos cada etapa para asegurar durabilidad y buen acabado.                   |
+| Asesoría en diseño          | Te orientamos en colores, tipografías y escudos sin costo adicional.                |
+| Entrega en 7 a 10 días      | Planificamos tu pedido para entregarlo a tiempo.                                    |
+| Precios accesibles          | Entre $25 y $45 según el diseño, con descuentos desde 10 unidades.                  |
+| Calificación artesanal JNDA | La Junta Nacional de Defensa del Artesano avala nuestro trabajo.                    |
 
 Los cinco productos: `tipo = 'producto'`, sin precio ni imagen, `orden` 1–5.
 
