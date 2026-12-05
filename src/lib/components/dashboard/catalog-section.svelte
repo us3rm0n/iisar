@@ -34,8 +34,8 @@
 		</CardTitle>
 		<CardDescription class="text-body">
 			{business.tipo === 'artista'
-				? 'Los servicios que ofreces se muestran en tu landing.'
-				: 'Los productos y servicios se muestran en tu landing.'}
+				? 'Los servicios que ofreces se muestran en tu página.'
+				: 'Los productos y servicios se muestran en tu página.'}
 			Requiere suscripción vigente.
 		</CardDescription>
 	</CardHeader>

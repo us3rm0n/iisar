@@ -44,6 +44,6 @@
 		{business.descripcion ?? 'Sin descripción'}
 	</p>
 	<span class="mt-auto inline-flex items-center gap-1 text-caption font-medium text-foreground">
-		Ver landing <ArrowRight class="size-3" aria-hidden="true" />
+		Ver negocio <ArrowRight class="size-3" aria-hidden="true" />
 	</span>
 </a>

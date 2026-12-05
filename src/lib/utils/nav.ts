@@ -3,6 +3,8 @@ export type NavIcon = 'map' | 'dashboard' | 'admin' | 'login';
 export type NavItem = {
 	href: string;
 	label: string;
+	/** Visible text on phones, where `label` does not fit. */
+	shortLabel?: string;
 	icon: NavIcon;
 	/** Emphasised call to action (filled pill). */
 	primary?: boolean;
@@ -22,7 +24,13 @@ export function navItemsFor({ user, role }: NavContext): NavItem[] {
 		if (role === 'webmaster') items.push({ href: '/admin', label: 'Admin', icon: 'admin' });
 	} else {
 		// One entry point: registration is linked from the login page.
-		items.push({ href: '/auth/login', label: 'Iniciar sesión', icon: 'login', primary: true });
+		items.push({
+			href: '/auth/login',
+			label: 'Iniciar sesión',
+			shortLabel: 'Entrar',
+			icon: 'login',
+			primary: true
+		});
 	}
 
 	return items;

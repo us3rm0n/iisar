@@ -16,6 +16,11 @@ describe('navItemsFor', () => {
 		expect(items.find((i) => i.href === '/auth/login')?.label).toBe('Iniciar sesión');
 	});
 
+	it('shortens the login entry for phones', () => {
+		const items = navItemsFor({ user: null, role: null });
+		expect(items.find((i) => i.href === '/auth/login')?.shortLabel).toBe('Entrar');
+	});
+
 	it('shows explore and profile for a signed-in user', () => {
 		const items = navItemsFor({ user: { id: 'u1' }, role: 'owner' });
 		expect(hrefs(items)).toEqual(['/ecuador', '/dashboard']);

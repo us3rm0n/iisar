@@ -3,11 +3,13 @@
 	import { Button } from '$lib/components/ui/button';
 	import { Badge } from '$lib/components/ui/badge';
 	import HomeHero from '$lib/components/home-hero.svelte';
+	import BusinessResults from '$lib/components/home/business-results.svelte';
+	import BusinessRow from '$lib/components/home/business-row.svelte';
+	import PublishCta from '$lib/components/home/publish-cta.svelte';
 	import RegionGrid from '$lib/components/home/region-grid.svelte';
-	import BusinessCard from '$lib/components/business-card.svelte';
 	import ProductResultCard from '$lib/components/product-result-card.svelte';
 	import { Card, CardContent } from '$lib/components/ui/card';
-	import { Store, Plus, SearchX, AlertTriangle, X, ArrowRight } from '@lucide/svelte';
+	import { AlertTriangle, X, ArrowRight } from '@lucide/svelte';
 	import { activeFilterChips } from '$lib/search/chips';
 	import { regionLabel } from '$lib/utils/provincias';
 
@@ -26,7 +28,7 @@
 	);
 
 	// With products on screen an empty business list is noise, and «No hay resultados» would be false.
-	const showBusinesses = $derived(data.businesses.length > 0 || data.products.length === 0);
+	const showBusinessResults = $derived(data.businesses.length > 0 || data.products.length === 0);
 </script>
 
 <AdsenseScript />
@@ -35,7 +37,7 @@
 	<title>iisar — Directorio de negocios y servicios de Ecuador</title>
 	<meta
 		name="description"
-		content="Encuentra servicios locales, productos y guías de las 24 provincias de Ecuador. Cada negocio con su landing page."
+		content="Encuentra servicios locales, productos y guías de las 24 provincias de Ecuador. Cada negocio con su propia página."
 	/>
 </svelte:head>
 
@@ -120,11 +122,21 @@
 	{#if data.products.length > 0}
 		<section aria-labelledby="productos-heading" class="mb-8">
 			<h2 id="productos-heading" class="mb-4 text-title font-medium text-foreground">
-				Productos y servicios <span class="font-normal text-muted-foreground"
-					>· {data.products.length}</span
-				>
+				{#if data.searching}
+					Productos y servicios <span class="font-normal text-muted-foreground"
+						>· {data.products.length}</span
+					>
+				{:else}
+					Productos
+				{/if}
 			</h2>
-			<ul class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3" role="list">
+			<ul
+				class={[
+					'grid grid-cols-2 gap-3 sm:gap-4',
+					data.searching ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+				]}
+				role="list"
+			>
 				{#each data.products as product (product.id)}
 					<li class="min-w-0">
 						<ProductResultCard {product} />
@@ -134,50 +146,29 @@
 		</section>
 	{/if}
 
-	{#if showBusinesses}
-		<section aria-labelledby="negocios-heading">
-			<div class="mb-4 flex items-center justify-between">
-				<h2 id="negocios-heading" class="text-title font-medium text-foreground">
-					Negocios activos <span class="font-normal text-muted-foreground"
-						>· {data.businesses.length}</span
-					>
-				</h2>
-				<Badge variant="outline" class="hidden sm:inline-flex"
-					><Store aria-hidden="true" /> {data.searchOptions.categories.length} categorías</Badge
-				>
-			</div>
-
-			{#if data.businesses.length === 0}
-				<div class="rounded-lg border border-border bg-card py-12 text-center">
-					<div class="mx-auto flex max-w-md flex-col items-center gap-3 px-6">
-						<span
-							class="flex size-14 items-center justify-center rounded-lg bg-primary text-primary-foreground"
-							><SearchX class="size-7" aria-hidden="true" /></span
-						>
-						<p class="text-title font-medium">No hay resultados</p>
-						<p class="text-body text-muted-foreground">
-							Aún no hay negocios que coincidan con tu búsqueda. Sé el primero en crear tu landing.
-						</p>
-						<Button href="/dashboard" data-sveltekit-reload variant="pill" class="mt-2"
-							><Plus class="size-4" aria-hidden="true" /> Crear mi negocio</Button
-						>
-					</div>
-				</div>
-			{:else}
-				<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
-					{#each data.businesses as b (b.id)}
-						<li>
-							<BusinessCard business={b} />
-						</li>
-					{/each}
-				</ul>
-			{/if}
-		</section>
-	{/if}
-
 	{#if !data.searching}
-		<div class="mt-10">
+		<div class="flex flex-col gap-8">
+			{#if data.businesses.length > 0}
+				<section aria-labelledby="negocios-heading">
+					<h2 id="negocios-heading" class="mb-4 text-title font-medium text-foreground">
+						Negocios
+					</h2>
+					<ul class="flex flex-col gap-3" role="list">
+						{#each data.businesses as business (business.id)}
+							<li>
+								<BusinessRow {business} />
+							</li>
+						{/each}
+					</ul>
+				</section>
+			{/if}
+			<PublishCta />
 			<RegionGrid />
 		</div>
+	{:else if showBusinessResults}
+		<BusinessResults
+			businesses={data.businesses}
+			categoryCount={data.searchOptions.categories.length}
+		/>
 	{/if}
 </div>

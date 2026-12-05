@@ -102,9 +102,12 @@
 					class={item.primary ? 'px-4' : 'h-11 min-w-11 px-3'}
 				>
 					<Icon />
-					<span class={item.primary ? 'sr-only sm:not-sr-only' : 'sr-only md:not-sr-only'}>
-						{item.label}
-					</span>
+					{#if item.shortLabel}
+						<span class="sm:hidden">{item.shortLabel}</span>
+						<span class="hidden sm:inline">{item.label}</span>
+					{:else}
+						<span class="sr-only md:not-sr-only">{item.label}</span>
+					{/if}
 				</Button>
 			{/each}
 			{#if session.user}
