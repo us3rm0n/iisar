@@ -3,13 +3,15 @@
 	import CatalogSection from '$lib/components/negocio/catalog-section.svelte';
 	import ContactCta from '$lib/components/negocio/contact-cta.svelte';
 	import HighlightsBand from '$lib/components/negocio/highlights-band.svelte';
+	import HoursSection from '$lib/components/negocio/hours-section.svelte';
 	import LandingFooter from '$lib/components/negocio/landing-footer.svelte';
 	import LandingHeader from '$lib/components/negocio/landing-header.svelte';
 	import LandingHero from '$lib/components/negocio/landing-hero.svelte';
 	import StatsBand from '$lib/components/negocio/stats-band.svelte';
+	import StepsSection from '$lib/components/negocio/steps-section.svelte';
 	import StorySection from '$lib/components/negocio/story-section.svelte';
 	import { firstRelation } from '$lib/supabase/helpers';
-	import type { BusinessHighlight, BusinessStat, ProductService } from '$lib/types';
+	import type { BusinessHighlight, BusinessStat, BusinessStep, ProductService } from '$lib/types';
 	import { brandCssVars, getBrandColors } from '$lib/utils/brand';
 	import {
 		businessBlurb,
@@ -17,6 +19,7 @@
 		heroEyebrow,
 		landingTitle,
 		locationLabel,
+		textLines,
 		type LandingBusiness
 	} from '$lib/utils/landing';
 	import { statCells } from '$lib/utils/landing-bands';
@@ -29,6 +32,10 @@
 	const products = $derived(data.productos as ProductService[]);
 	const stats = $derived(statCells(data.stats as BusinessStat[]));
 	const highlights = $derived(data.highlights as BusinessHighlight[]);
+	const steps = $derived(data.steps as BusinessStep[]);
+	const horario = $derived(textLines(business.horario));
+	const condiciones = $derived(textLines(business.condiciones));
+	const hasHoursOrTerms = $derived(horario.length > 0 || condiciones.length > 0);
 
 	// PostgREST embeds the relation as an object or as a one-element array.
 	const categoryName = $derived(firstRelation(business.categories)?.nombre);
@@ -83,7 +90,9 @@
 				contacto={business.contacto}
 				{whatsapp}
 			/>
+			{#if steps.length}<StepsSection {steps} />{/if}
 			{#if highlights.length}<HighlightsBand {highlights} />{/if}
+			{#if hasHoursOrTerms}<HoursSection {horario} {condiciones} />{/if}
 			{#if whatsapp}<ContactCta {whatsapp} {location} />{/if}
 		</div>
 	</main>
