@@ -66,7 +66,7 @@ describe('productInquiryLink', () => {
 	it('prefills a WhatsApp message naming the product and the business', () => {
 		const link = productInquiryLink('0991 234 567', 'Café', 'Café Sol');
 		expect(link).toBe(
-			`https://wa.me/0991234567?text=${encodeURIComponent('Hola, me interesa «Café» de Café Sol.')}`
+			`https://wa.me/593991234567?text=${encodeURIComponent('Hola, me interesa «Café» de Café Sol.')}`
 		);
 	});
 
