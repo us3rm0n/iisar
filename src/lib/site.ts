@@ -11,6 +11,8 @@
 export const site = {
 	name: 'iisar',
 	tagline: 'Directorio de negocios y servicios',
+	/** Brand mark. The icons next to it in `static/` are generated from this file. */
+	logo: '/brand/logo.svg',
 	/** Public origin. Confirm it matches the deployed domain before publishing the legal pages. */
 	origin: 'https://iisar.pages.dev',
 	/** Owner of the site and of the personal data it processes. */

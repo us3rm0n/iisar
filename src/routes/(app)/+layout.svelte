@@ -11,7 +11,7 @@
 	import { buildPlaceIndex } from '$lib/search/places';
 	import { Session } from '$lib/session.svelte';
 	import { provideSession } from '$lib/session-context';
-	import { legalNav } from '$lib/site';
+	import { legalNav, site } from '$lib/site';
 	import { isContentHref, navItemsFor, type NavIcon } from '$lib/utils/nav';
 
 	let { children, data } = $props();
@@ -50,6 +50,8 @@
 	const session = new Session();
 	provideSession(session);
 	const items = $derived(navItemsFor({ user: session.user, role: session.role }));
+	// The webmaster has one more button: below 360px only the mark fits next to the navigation.
+	const crowdedNav = $derived(session.role === 'webmaster');
 	const icons = {
 		map: MapPin,
 		dashboard: LayoutDashboard,
@@ -70,7 +72,10 @@
 
 <header class="sticky top-0 z-40 border-b border-border bg-background">
 	<div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
-		<a href="/" class="flex min-h-11 items-center text-title font-semibold">IISAR</a>
+		<a href="/" class="flex min-h-11 min-w-11 items-center gap-2 text-title font-semibold">
+			<img src={site.logo} alt="" width="28" height="28" class="size-7" />
+			<span class={crowdedNav ? 'max-[22.5rem]:sr-only' : undefined}>IISAR</span>
+		</a>
 		<nav class="flex items-center gap-1" aria-label="Principal">
 			{#if showSearchButton}
 				<Button
