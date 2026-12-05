@@ -39,4 +39,8 @@ describe('waLink', () => {
 		expect(waLink('072700123')).toBe('https://wa.me/072700123');
 		expect(waLink('+593 99 610 2656')).toBe('https://wa.me/593996102656');
 	});
+
+	it('drops the trunk zero written after the Ecuador prefix of a mobile', () => {
+		expect(waLink('+593 099 610 2656')).toBe('https://wa.me/593996102656');
+	});
 });

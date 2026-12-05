@@ -9,4 +9,6 @@
 	>{padOrdinal(position)}</span
 >
 <h3 class="mt-2 text-title font-semibold">{title}</h3>
-<p class="mt-2 text-body text-muted-foreground">{description}</p>
+{#if description}
+	<p class="mt-2 text-body text-muted-foreground">{description}</p>
+{/if}

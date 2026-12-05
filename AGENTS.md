@@ -33,7 +33,7 @@ pnpm dev -- --open                    # SvelteKit dev (vite)
 pnpm check                            # svelte-kit sync + svelte-check — pasa
 pnpm lint                             # prettier --check + eslint — pasa (eslint relaja require-each-key/no-navigation/no-explicit-any para MVP)
 pnpm format                           # prettier --write
-pnpm test                             # vitest --run (453 tests) — single test: pnpm run test:unit -- --run -t "<name>"
+pnpm test                             # vitest --run (454 tests) — single test: pnpm run test:unit -- --run -t "<name>"
 pnpm build && pnpm preview            # vite build SSR + client — pasa (adapter-cloudflare, `pnpm-workspace.yaml` con `dangerouslyAllowAllBuilds` para workerd/esbuild)
 npx supabase stop                     # baja stack local
 ```

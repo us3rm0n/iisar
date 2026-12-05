@@ -22,12 +22,11 @@
 
 <section id="catalogo" aria-labelledby="catalogo-heading">
 	<div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-		<h2
-			id="catalogo-heading"
-			class="flex items-center justify-center gap-2 text-center text-display font-semibold"
-		>
-			{title}
-			<span class="text-body font-normal text-muted-foreground">· {products.length}</span>
+		<h2 id="catalogo-heading" class="text-center text-display font-semibold">
+			<!-- Espacio duro: el conteo nunca queda solo en su línea. -->
+			{title}&nbsp;<span class="text-body font-normal whitespace-nowrap text-muted-foreground"
+				>· {products.length}</span
+			>
 		</h2>
 
 		{#if products.length === 0}

@@ -3,8 +3,8 @@ import type { BusinessStat } from '$lib/types';
 /** Cuántas métricas caben en la banda de estadísticas sin saturarla. */
 export const STAT_BAND_LIMIT = 4;
 
-/** Grilla de los diferenciadores: 1 columna en móvil, 2 en tablet, 3 en desktop. */
-export const HIGHLIGHT_COLUMNS = 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+/** Grilla de ítems numerados: 1 columna en móvil, 2 en tablet, 3 en desktop. */
+export const NUMBERED_COLUMNS = 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
 
 /** "01", "02", ... "10" — el formato de índice con cero a la izquierda del diseño. */
 export function padOrdinal(n: number): string {

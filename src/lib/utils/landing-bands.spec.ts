@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { padOrdinal, statCells, HIGHLIGHT_COLUMNS } from './landing-bands';
+import { padOrdinal, statCells, NUMBERED_COLUMNS } from './landing-bands';
 import type { BusinessStat } from '$lib/types';
 
 function stat(overrides: Partial<BusinessStat> = {}): BusinessStat {
@@ -48,8 +48,8 @@ describe('statCells', () => {
 	});
 });
 
-describe('HIGHLIGHT_COLUMNS', () => {
-	it('lays the highlight grid out 1 / 2 / 3 columns across breakpoints', () => {
-		expect(HIGHLIGHT_COLUMNS).toBe('grid-cols-1 sm:grid-cols-2 lg:grid-cols-3');
+describe('NUMBERED_COLUMNS', () => {
+	it('lays the numbered item grids out 1 / 2 / 3 columns across breakpoints', () => {
+		expect(NUMBERED_COLUMNS).toBe('grid-cols-1 sm:grid-cols-2 lg:grid-cols-3');
 	});
 });

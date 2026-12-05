@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { BusinessHighlight } from '$lib/types';
-	import { HIGHLIGHT_COLUMNS } from '$lib/utils/landing-bands';
+	import { NUMBERED_COLUMNS } from '$lib/utils/landing-bands';
 	import NumberedItem from './numbered-item.svelte';
 
 	let { highlights }: { highlights: BusinessHighlight[] } = $props();
@@ -14,7 +14,7 @@
 		<h2 id="diferenciales-heading" class="mt-3 text-center text-display font-semibold">
 			Por qué elegirnos
 		</h2>
-		<ul class="mt-8 grid gap-6 sm:mt-10 sm:gap-8 {HIGHLIGHT_COLUMNS}" role="list">
+		<ul class="mt-8 grid gap-6 sm:mt-10 sm:gap-8 {NUMBERED_COLUMNS}" role="list">
 			{#each highlights as highlight, i (highlight.id)}
 				<li>
 					<NumberedItem
