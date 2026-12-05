@@ -1,4 +1,6 @@
 <script lang="ts">
+	import LabelledCard from './labelled-card.svelte';
+
 	let { mision, vision }: { mision: string | null; vision: string | null } = $props();
 
 	const entries = $derived(
@@ -14,10 +16,9 @@
 		<h2 id="sobre-heading" class="text-center text-display font-semibold">Propósito y visión</h2>
 		<div class="mt-6 grid gap-4 sm:mt-8 md:grid-cols-2">
 			{#each entries as entry (entry.label)}
-				<div class="rounded-lg border border-primary/20 bg-background p-5">
-					<h3 class="text-caption font-semibold tracking-widest uppercase">{entry.label}</h3>
+				<LabelledCard label={entry.label}>
 					<p class="mt-2 text-body text-muted-foreground">{entry.text}</p>
-				</div>
+				</LabelledCard>
 			{/each}
 		</div>
 	</div>

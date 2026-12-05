@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { BusinessHighlight } from '$lib/types';
-	import { HIGHLIGHT_COLUMNS, padOrdinal } from '$lib/utils/landing-bands';
+	import { HIGHLIGHT_COLUMNS } from '$lib/utils/landing-bands';
+	import NumberedItem from './numbered-item.svelte';
 
 	let { highlights }: { highlights: BusinessHighlight[] } = $props();
 </script>
@@ -16,11 +17,11 @@
 		<ul class="mt-8 grid gap-6 sm:mt-10 sm:gap-8 {HIGHLIGHT_COLUMNS}" role="list">
 			{#each highlights as highlight, i (highlight.id)}
 				<li>
-					<span class="font-mono text-display font-bold text-muted-foreground" aria-hidden="true"
-						>{padOrdinal(i + 1)}</span
-					>
-					<h3 class="mt-2 text-title font-semibold">{highlight.titulo}</h3>
-					<p class="mt-2 text-body text-muted-foreground">{highlight.descripcion}</p>
+					<NumberedItem
+						position={i + 1}
+						title={highlight.titulo}
+						description={highlight.descripcion}
+					/>
 				</li>
 			{/each}
 		</ul>
