@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { ArrowLeft } from '@lucide/svelte';
-	import { initials } from '$lib/utils/brand';
 
 	let { nombre }: { nombre: string } = $props();
 </script>
@@ -9,13 +8,7 @@
 	<div
 		class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
 	>
-		<span class="flex items-center gap-2 font-semibold">
-			<span
-				class="inline-flex size-7 items-center justify-center rounded bg-background/10 text-caption"
-				>{initials(nombre)}</span
-			>
-			{nombre}
-		</span>
+		<span class="font-semibold">{nombre}</span>
 		<p class="text-caption opacity-80">
 			© {new Date().getFullYear()}
 			{nombre} · página creada con

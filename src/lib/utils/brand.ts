@@ -21,10 +21,6 @@ export function getBrandColors(business: {
 	};
 }
 
-export function initials(name: string): string {
-	return name.slice(0, 2).toUpperCase();
-}
-
 /** Foreground legible reusando los mismos valores del tema zinc en `src/routes/layout.css`. */
 const LIGHT_FOREGROUND = '0 0% 98%';
 const DARK_FOREGROUND = '240 10% 3.9%';
