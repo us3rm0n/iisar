@@ -1,4 +1,5 @@
 -- Contenido de la página de Costurería Dianita (antes Dianisport Macas).
+-- Reemplaza los textos, el contacto y los colores del negocio.
 -- Ejecutar después de la migración 20261204000001_business_steps_hours.sql y de
 -- desplegar el código. Se puede repetir: reemplaza cifras, ventajas y pasos, y
 -- solo agrega los productos que falten, para no pisar los editados en el panel.
@@ -9,17 +10,17 @@ do $$
 declare
   v_business_id uuid;
 begin
-  select id into v_business_id
+  -- `strict`: si no hay ninguno, o hay más de uno, se detiene sin tocar nada.
+  select id into strict v_business_id
   from public.businesses
-  where slug in ('dianisport-macas', 'costureria-dianita');
-
-  if v_business_id is null then
-    raise exception 'No existe el negocio dianisport-macas ni costureria-dianita';
-  end if;
+  where slug in ('dianisport-macas', 'costureria', 'costureria-dianita');
 
   update public.businesses set
     nombre = 'Costurería Dianita',
-    slug = 'costureria-dianita',
+    -- Solo cambia la dirección del nombre antiguo; las demás ya están publicadas.
+    slug = case slug when 'dianisport-macas' then 'costureria-dianita' else slug end,
+    primary_color = '#7e22ce',
+    accent_color = '#faf5ff',
     descripcion = 'Confección artesanal de uniformes deportivos personalizados para equipos barriales, instituciones educativas y empresas en Macas y Morona Santiago.',
     mision = 'Costurería Dianita confecciona uniformes deportivos de calidad, combinando técnica artesanal y materiales de alto rendimiento, para satisfacer las necesidades de equipos deportivos, instituciones educativas y empresas, ofreciendo productos personalizados que fortalecen la identidad y el espíritu de equipo de nuestros clientes.',
     vision = 'Para el año 2030, Costurería Dianita será reconocida como la empresa artesanal de confección deportiva de mayor confianza en Macas, distinguida por la calidad de sus productos, la puntualidad en sus entregas y la capacidad de innovar en diseño, expandiendo su presencia a nivel nacional y convirtiéndose en referente del emprendimiento artesanal ecuatoriano.',
