@@ -1,8 +1,17 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Check, Circle, LoaderCircle, Trash2 } from '@lucide/svelte';
+	import {
+		Camera,
+		Check,
+		ImagePlus,
+		LoaderCircle,
+		PartyPopper,
+		PenLine,
+		ShieldCheck,
+		Sparkles,
+		Trash2
+	} from '@lucide/svelte';
 	import FormField from '$lib/components/form-field.svelte';
-	import PageHeader from '$lib/components/page-header.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Card, CardContent, CardHeader, CardTitle } from '$lib/components/ui/card';
 	import { aligerarFoto, pedirBorrador } from '$lib/armar/client';
@@ -12,11 +21,17 @@
 	import * as repository from '$lib/dashboard/repository';
 	import type { Provincia } from '$lib/types';
 
-	const AGENTES: { paso: Paso; nombre: string; tarea: string }[] = [
-		{ paso: 'catalogar', nombre: 'Catalogador', tarea: 'mira tus fotos' },
-		{ paso: 'redactar', nombre: 'Redactor', tarea: 'escribe tu página' },
-		{ paso: 'revisar', nombre: 'Revisor', tarea: 'comprueba que nada sea inventado' }
+	const AGENTES = [
+		{ paso: 'catalogar' as Paso, nombre: 'Catalogador', tarea: 'Mira tus fotos', icono: Camera },
+		{ paso: 'redactar' as Paso, nombre: 'Redactor', tarea: 'Escribe tu página', icono: PenLine },
+		{
+			paso: 'revisar' as Paso,
+			nombre: 'Revisor',
+			tarea: 'Comprueba que nada sea inventado',
+			icono: ShieldCheck
+		}
 	];
+	const ETAPAS = ['Cuéntanos', 'Revisa', 'Publica'];
 	const CAMPO =
 		'w-full rounded-lg border border-input bg-background px-3 py-2 text-body outline-none focus-visible:ring-3 focus-visible:ring-ring/50';
 
@@ -39,6 +54,8 @@
 	let pendientes = $state<string[]>([]);
 
 	const pasoActual = $derived(AGENTES.findIndex((a) => a.paso === paso));
+	const etapa = $derived(estado === 'listo' ? 3 : estado === 'revisar' ? 1 : 0);
+	let arrastrando = $state(false);
 
 	onMount(async () => {
 		const user = await getCurrentUser();
@@ -54,10 +71,7 @@
 		estado = negocios.length ? 'ya-tiene' : 'inicio';
 	});
 
-	async function elegirFotos(event: Event & { currentTarget: HTMLInputElement }) {
-		const input = event.currentTarget;
-		const elegidas = [...(input.files ?? [])];
-		input.value = '';
+	async function agregarFotos(elegidas: File[]) {
 		error = '';
 		for (const original of elegidas) {
 			if (fotos.length >= MAX_FOTOS) {
@@ -71,6 +85,19 @@
 				error = `No pudimos leer «${original.name}». Usa una foto JPG o PNG.`;
 			}
 		}
+	}
+
+	function elegirFotos(event: Event & { currentTarget: HTMLInputElement }) {
+		const input = event.currentTarget;
+		const elegidas = [...(input.files ?? [])];
+		input.value = '';
+		agregarFotos(elegidas);
+	}
+
+	function soltar(event: DragEvent) {
+		event.preventDefault();
+		arrastrando = false;
+		agregarFotos([...(event.dataTransfer?.files ?? [])]);
 	}
 
 	async function armar() {
@@ -122,10 +149,32 @@
 <svelte:head><title>Arma tu página · IISAR</title></svelte:head>
 
 <div class="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-	<PageHeader
-		title="Arma tu página"
-		description="Sube fotos de lo que haces, cuéntanos en dos frases y te la entregamos lista."
-	/>
+	<header
+		class="rounded-3xl bg-linear-to-br from-primary to-blue-950 px-5 py-7 text-primary-foreground shadow-lg sm:px-8 sm:py-10"
+	>
+		<p
+			class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-caption font-semibold"
+		>
+			<Sparkles class="size-3.5" aria-hidden="true" /> Con inteligencia artificial
+		</p>
+		<h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Arma tu página</h1>
+		<p class="mt-2 max-w-lg text-base text-primary-foreground/85">
+			Sube fotos de lo que haces, cuéntanos en dos frases y te la entregamos lista.
+		</p>
+		<ol class="mt-6 grid grid-cols-3 gap-2" aria-label="Etapas">
+			{#each ETAPAS as nombre, i (nombre)}
+				<li
+					aria-current={i === etapa ? 'step' : undefined}
+					class={[
+						'border-t-4 pt-2 text-caption font-semibold',
+						i <= etapa ? 'border-white!' : 'border-white/25! text-primary-foreground/60'
+					]}
+				>
+					{i + 1}. {nombre}
+				</li>
+			{/each}
+		</ol>
+	</header>
 
 	{#if error}
 		<p class="rounded-lg bg-destructive/10 px-3 py-2 text-body text-destructive" role="alert">
@@ -153,20 +202,39 @@
 			</CardContent>
 		</Card>
 	{:else if estado === 'inicio'}
-		<Card>
-			<CardContent class="flex flex-col gap-5">
-				<div class="flex flex-col gap-2">
-					<label for="fotos" class="text-body font-medium"
-						>1. Fotos de tus productos o trabajos</label
+		<Card class="shadow-md">
+			<CardContent class="flex flex-col gap-7">
+				<div class="flex flex-col gap-3">
+					<h2 class="text-title font-semibold">Fotos de tus productos o trabajos</h2>
+					<label
+						for="fotos"
+						ondragover={(e) => {
+							e.preventDefault();
+							arrastrando = true;
+						}}
+						ondragleave={() => (arrastrando = false)}
+						ondrop={soltar}
+						class={[
+							'flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed px-4 py-8 text-center transition-colors focus-within:ring-3 focus-within:ring-ring/50 hover:bg-primary/5',
+							arrastrando ? 'border-primary! bg-primary/10' : 'border-primary/30! bg-primary/[0.03]'
+						]}
 					>
-					<input
-						id="fotos"
-						type="file"
-						accept="image/*"
-						multiple
-						onchange={elegirFotos}
-						class="block w-full text-body file:mr-3 file:h-11 file:rounded-lg file:border file:border-solid file:border-input file:bg-background file:px-4 file:font-medium file:text-foreground"
-					/>
+						<span class="flex size-12 items-center justify-center rounded-full bg-primary/10">
+							<ImagePlus class="size-6 text-primary" aria-hidden="true" />
+						</span>
+						<span class="text-base font-semibold text-primary">Elegir fotos</span>
+						<span class="text-caption text-muted-foreground">
+							Hasta {MAX_FOTOS}. También puedes arrastrarlas aquí.
+						</span>
+						<input
+							id="fotos"
+							type="file"
+							accept="image/*"
+							multiple
+							onchange={elegirFotos}
+							class="sr-only"
+						/>
+					</label>
 					{#if fotos.length}
 						<ul class="grid grid-cols-3 gap-2 sm:grid-cols-6">
 							{#each fotos as foto, i (foto.url)}
@@ -174,13 +242,13 @@
 									<img
 										src={foto.url}
 										alt="Foto {i + 1}"
-										class="aspect-square w-full rounded-lg object-cover"
+										class="aspect-square w-full rounded-xl object-cover shadow-sm"
 									/>
 									<button
 										type="button"
 										onclick={() => fotos.splice(i, 1)}
 										aria-label="Quitar foto {i + 1}"
-										class="absolute top-1 right-1 rounded-md bg-background/90 p-1.5"
+										class="absolute top-1 right-1 rounded-full bg-background/95 p-1.5 shadow"
 									>
 										<Trash2 class="size-4" aria-hidden="true" />
 									</button>
@@ -189,15 +257,15 @@
 						</ul>
 					{/if}
 				</div>
-				<div class="flex flex-col gap-2">
-					<label for="texto" class="text-body font-medium">2. Cuéntanos qué haces</label>
+				<div class="flex flex-col gap-3">
+					<label for="texto" class="text-title font-semibold">Cuéntanos qué haces</label>
 					<textarea
 						id="texto"
 						bind:value={texto}
 						rows="4"
 						maxlength={MAX_TEXTO}
 						placeholder="Ej: Soy Rosa, coso uniformes y hago arreglos en Macas. Atiendo de lunes a sábado. Mi WhatsApp es 099 123 4567."
-						class={CAMPO}></textarea>
+						class="{CAMPO} rounded-2xl p-4 text-base"></textarea>
 					<p class="text-caption text-muted-foreground">
 						Incluye tu WhatsApp y tu horario si quieres que aparezcan. Tus fotos y tu texto se
 						envían a un servicio externo de inteligencia artificial para analizarlos.
@@ -207,27 +275,42 @@
 					variant="pill"
 					onclick={armar}
 					disabled={!fotos.length || !texto.trim()}
-					class="self-start">Armar mi página</Button
+					class="h-12 w-full text-base shadow-md"
 				>
+					<Sparkles aria-hidden="true" /> Armar mi página
+				</Button>
 			</CardContent>
 		</Card>
 	{:else if estado === 'trabajando'}
-		<Card>
+		<Card class="shadow-md">
 			<CardContent class="flex flex-col gap-4" aria-live="polite">
+				<h2 class="text-title font-semibold">Tu equipo está trabajando</h2>
 				<ul class="flex flex-col gap-3">
 					{#each AGENTES as agente, i (agente.paso)}
 						<li
-							class="flex items-center gap-3 text-body"
-							class:text-muted-foreground={i !== pasoActual}
+							class={[
+								'flex items-center gap-4 rounded-2xl border p-4 transition-colors',
+								i === pasoActual && 'border-primary! bg-primary/5',
+								i > pasoActual && 'opacity-55'
+							]}
 						>
+							<span
+								class={[
+									'flex size-11 shrink-0 items-center justify-center rounded-full',
+									i <= pasoActual ? 'bg-primary text-primary-foreground' : 'bg-muted'
+								]}
+							>
+								<agente.icono class="size-5" aria-hidden="true" />
+							</span>
+							<span class="flex-1">
+								<strong class="block text-base">{agente.nombre}</strong>
+								<span class="text-body text-muted-foreground">{agente.tarea}</span>
+							</span>
 							{#if i < pasoActual}
-								<Check class="size-5" aria-hidden="true" />
+								<Check class="size-5 text-primary" aria-label="Terminado" />
 							{:else if i === pasoActual}
-								<LoaderCircle class="size-5 animate-spin" aria-hidden="true" />
-							{:else}
-								<Circle class="size-5" aria-hidden="true" />
+								<LoaderCircle class="size-5 animate-spin text-primary" aria-label="Trabajando" />
 							{/if}
-							<span><strong>{agente.nombre}</strong> — {agente.tarea}</span>
 						</li>
 					{/each}
 				</ul>
@@ -364,18 +447,23 @@
 			</Button>
 		</div>
 	{:else if estado === 'listo'}
-		<Card>
-			<CardContent class="flex flex-col items-start gap-3">
-				<p class="text-title">¡Tu página ya está publicada!</p>
-				<p class="text-body">Tienes 7 días de prueba gratis.</p>
+		<Card class="shadow-md">
+			<CardContent class="flex flex-col items-center gap-3 py-6 text-center">
+				<span class="flex size-16 items-center justify-center rounded-full bg-primary/10">
+					<PartyPopper class="size-8 text-primary" aria-hidden="true" />
+				</span>
+				<p class="text-2xl font-bold tracking-tight">¡Tu página ya está publicada!</p>
+				<p class="text-base text-muted-foreground">Tienes 7 días de prueba gratis.</p>
 				{#if pendientes.length}
 					<p class="text-body">
 						No pudimos guardar: {pendientes.join(', ')}. Revísalo en tu panel.
 					</p>
 				{/if}
-				<div class="flex flex-wrap gap-2">
+				<div class="mt-2 flex flex-wrap justify-center gap-2">
 					<Button href="/negocio/{slug}" variant="pill">Ver mi página</Button>
-					<Button href="/dashboard" variant="outline" class="h-11 px-4">Ir a mi panel</Button>
+					<Button href="/dashboard" variant="outline" class="h-11 rounded-full px-5"
+						>Ir a mi panel</Button
+					>
 				</div>
 			</CardContent>
 		</Card>
