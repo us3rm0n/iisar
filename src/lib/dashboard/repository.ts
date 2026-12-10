@@ -152,3 +152,8 @@ export async function deleteCatalogItem(id: string): Promise<void> {
 export async function signOut(): Promise<void> {
 	await supabase.auth.signOut();
 }
+
+export async function insertSteps(rows: object[]): Promise<void> {
+	const { error } = await supabase.from('business_steps').insert(rows);
+	if (error) throw new Error(error.message);
+}

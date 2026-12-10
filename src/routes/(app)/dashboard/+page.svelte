@@ -61,6 +61,17 @@
 		</Card>
 	{:else}
 		{#if dashboard.canCreate}
+			<Card>
+				<CardHeader>
+					<CardTitle class="text-title">¿La armamos por ti?</CardTitle>
+					<CardDescription class="text-body">
+						Sube unas fotos, cuéntanos qué haces y recibe tu página lista.
+					</CardDescription>
+				</CardHeader>
+				<CardContent>
+					<Button href="/armar" variant="pill">Armar mi página</Button>
+				</CardContent>
+			</Card>
 			<BusinessForm
 				bind:form={dashboard.form}
 				categories={dashboard.categories}

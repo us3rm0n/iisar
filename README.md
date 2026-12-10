@@ -1,42 +1,56 @@
-# sv
+# IISAR · Arma tu página
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+**Sube fotos de lo que haces, cuéntalo en dos frases y recibe la página de tu negocio publicada.**
 
-## Creating a project
+## El problema
 
-If you're seeing this, you've probably already done this step. Congrats!
+Muchos negocios pequeños de Ecuador (una costurera, un comedor, un taller) no tienen dónde
+mostrar lo que venden. Armar una página pide escribir textos, ordenar un catálogo y llenar
+formularios, y ahí la mayoría abandona.
+
+## Cómo se usa
+
+1. Crea una cuenta y entra a `/armar`.
+2. Sube hasta 6 fotos y escribe, por ejemplo: «Coso uniformes en Macas, mi WhatsApp es 099 123 4567».
+3. Revisa el borrador y pon tus precios.
+4. Toca «Publicar mi página». Queda en `/negocio/tu-negocio`, con catálogo y botón de WhatsApp.
+
+## Cómo usamos agentes de IA
+
+Tres agentes sobre Claude (`claude-opus-5-5`) trabajan en cadena:
+
+| Agente      | Trabajo                                                                                                                                                  |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catalogador | Mira cada foto y crea el producto con nombre y descripción                                                                                               |
+| Redactor    | Escribe la presentación, los pasos para pedir, el horario y las condiciones                                                                              |
+| Revisor     | Compara todo con lo que la persona escribió y subió. Si hay algo inventado, el redactor corrige una vez; lo que quede en duda se le muestra a la persona |
+
+Además, hay reglas en código que no dependen de que la IA obedezca: el precio siempre lo escribe
+la persona, un teléfono solo se publica si ella lo escribió, y nada se publica sin que lo revise.
+
+Código: [`src/lib/armar`](src/lib/armar) y [`src/lib/server/armar`](src/lib/server/armar).
+
+## Qué existía antes
+
+IISAR (directorio, cuentas, panel y página de negocio) ya existía. Para este reto se construyó
+«Arma tu página»: los agentes, su endpoint, la pantalla `/armar` y la publicación del borrador.
+
+## Ejecutarlo en tu computadora
+
+Necesitas Node, pnpm y Docker.
 
 ```sh
-# create a new project
-npx sv create my-app
+pnpm install
+npx supabase start          # base de datos local
+cp .env.example .env        # completa las claves con `npx supabase status`
+pnpm dev
 ```
 
-To recreate this project with the same configuration:
+Para «Arma tu página», pon `ANTHROPIC_API_KEY` en `.env`, o `ARMAR_DEMO=1` para probar el
+recorrido con textos de ejemplo y sin clave.
 
 ```sh
-# recreate this project
-npx sv@0.17.0 create --template minimal --types ts --add prettier eslint vitest="usages:unit" tailwindcss="plugins:none" sveltekit-adapter="adapter:auto" --no-install /home/kv/Projects/programming/iisar
+pnpm test
 ```
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Más detalles técnicos en [AGENTS.md](AGENTS.md).
