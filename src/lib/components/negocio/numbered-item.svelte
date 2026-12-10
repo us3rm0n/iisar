@@ -1,14 +1,13 @@
 <script lang="ts">
-	import { padOrdinal } from '$lib/utils/landing-bands';
-
 	let { position, title, description }: { position: number; title: string; description: string } =
 		$props();
 </script>
 
-<span class="font-mono text-display font-bold text-muted-foreground" aria-hidden="true"
-	>{padOrdinal(position)}</span
+<span
+	class="flex size-11 items-center justify-center rounded-full bg-primary text-title font-bold text-primary-foreground shadow-md"
+	aria-hidden="true">{position}</span
 >
-<h3 class="mt-2 text-title font-semibold">{title}</h3>
+<h3 class="mt-4 text-title font-semibold">{title}</h3>
 {#if description}
 	<p class="mt-2 text-body text-muted-foreground">{description}</p>
 {/if}

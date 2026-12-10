@@ -8,10 +8,12 @@
 
 <section aria-labelledby="pasos-heading">
 	<div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-		<h2 id="pasos-heading" class="text-center text-display font-semibold">Cómo hacer tu pedido</h2>
-		<ol class="mt-8 grid gap-6 sm:mt-10 sm:gap-8 {NUMBERED_COLUMNS}" role="list">
+		<h2 id="pasos-heading" class="text-center text-2xl font-bold tracking-tight sm:text-3xl">
+			Cómo hacer tu pedido
+		</h2>
+		<ol class="mt-8 grid gap-4 sm:mt-10 sm:gap-5 {NUMBERED_COLUMNS}" role="list">
 			{#each steps as step, i (step.id)}
-				<li class="wrap-break-word">
+				<li class="rounded-2xl border bg-card p-6 wrap-break-word shadow-sm">
 					<NumberedItem position={i + 1} title={step.titulo} description={step.descripcion} />
 				</li>
 			{/each}
