@@ -17,7 +17,7 @@ formularios, y ahí la mayoría abandona.
 
 ## Cómo usamos agentes de IA
 
-Tres agentes sobre Claude (`claude-opus-5-5`) trabajan en cadena:
+Tres agentes trabajan en cadena, sobre Google Gemini o sobre Claude según la clave configurada:
 
 | Agente      | Trabajo                                                                                                                                                  |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -46,7 +46,7 @@ cp .env.example .env        # completa las claves con `npx supabase status`
 pnpm dev
 ```
 
-Para «Arma tu página», pon `ANTHROPIC_API_KEY` en `.env`, o `ARMAR_DEMO=1` para probar el
+Para «Arma tu página», pon `GEMINI_API_KEY` o `ANTHROPIC_API_KEY` en `.env`, o `ARMAR_DEMO=1` para probar el
 recorrido con textos de ejemplo y sin clave.
 
 ```sh

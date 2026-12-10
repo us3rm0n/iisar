@@ -200,7 +200,7 @@
 						class={CAMPO}></textarea>
 					<p class="text-caption text-muted-foreground">
 						Incluye tu WhatsApp y tu horario si quieres que aparezcan. Tus fotos y tu texto se
-						envían a Claude, la IA de Anthropic.
+						envían a un servicio externo de inteligencia artificial para analizarlos.
 					</p>
 				</div>
 				<Button

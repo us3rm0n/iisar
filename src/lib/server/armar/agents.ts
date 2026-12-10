@@ -7,7 +7,8 @@ import {
 	fichaSchema,
 	revisionSchema,
 	type Entrada,
-	type Equipo
+	type Equipo,
+	type Foto
 } from '$lib/armar/schema';
 
 const MODELO = 'claude-opus-5-5';
@@ -26,17 +27,35 @@ const REVISOR = `Eres el revisor. Compara la ficha y los productos con lo que la
 /** Un agente no pudo terminar. El mensaje se le puede enseñar a la persona. */
 export class ErrorAgente extends Error {}
 
+/** Lo que un agente le envía al modelo, sin depender del proveedor. */
+export type Parte = { texto: string } | { foto: Foto };
+
+/** Una llamada al modelo que devuelve datos validados contra el esquema. */
+export type Pedir = <S extends z.ZodType>(
+	sistema: string,
+	partes: Parte[],
+	schema: S
+) => Promise<z.infer<S>>;
+
 export function crearEquipo(client: Anthropic): Equipo {
-	async function pedir<S extends z.ZodType>(
-		sistema: string,
-		content: Anthropic.Beta.BetaContentBlockParam[],
-		schema: S
-	): Promise<z.infer<S>> {
+	return crearAgentes(async (sistema, partes, schema) => {
 		const respuesta = await client.beta.messages.parse({
 			model: MODELO,
 			max_tokens: 16000,
-			system: `${COMUN}\n\n${sistema}`,
-			messages: [{ role: 'user', content }],
+			system: sistema,
+			messages: [
+				{
+					role: 'user',
+					content: partes.map((p): Anthropic.Beta.BetaContentBlockParam =>
+						'texto' in p
+							? { type: 'text', text: p.texto }
+							: {
+									type: 'image',
+									source: { type: 'base64', media_type: p.foto.mediaType, data: p.foto.base64 }
+								}
+					)
+				}
+			],
 			output_config: { format: betaZodOutputFormat(schema) },
 			// Si un filtro de seguridad rechaza la petición, la API la reintenta con otro modelo.
 			betas: ['server-side-fallback-2026-07-01'],
@@ -48,19 +67,19 @@ export function crearEquipo(client: Anthropic): Equipo {
 		if (respuesta.stop_reason === 'max_tokens' || !respuesta.parsed_output) {
 			throw new ErrorAgente('Uno de los agentes no terminó. Inténtalo otra vez.');
 		}
-		return respuesta.parsed_output as z.infer<S>;
-	}
+		return respuesta.parsed_output;
+	});
+}
 
-	const texto = (text: string): Anthropic.Beta.BetaTextBlockParam => ({ type: 'text', text });
+/** Las instrucciones de cada agente, iguales para cualquier proveedor. */
+export function crearAgentes(pedirAlModelo: Pedir): Equipo {
+	const pedir: Pedir = (sistema, partes, schema) =>
+		pedirAlModelo(`${COMUN}\n\n${sistema}`, partes, schema);
 
-	const fotos = ({ fotos }: Entrada): Anthropic.Beta.BetaContentBlockParam[] =>
-		fotos.flatMap((foto, i) => [
-			texto(`Foto ${i}:`),
-			{
-				type: 'image',
-				source: { type: 'base64', media_type: foto.mediaType, data: foto.base64 }
-			}
-		]);
+	const texto = (texto: string): Parte => ({ texto });
+
+	const fotos = ({ fotos }: Entrada): Parte[] =>
+		fotos.flatMap((foto, i) => [texto(`Foto ${i}:`), { foto }]);
 
 	const contado = (entrada: Entrada) => `La persona escribió:\n"""\n${entrada.texto}\n"""`;
 
