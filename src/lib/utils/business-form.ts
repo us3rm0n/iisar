@@ -1,9 +1,8 @@
 import type { Business, BusinessTipo } from '$lib/types';
-import { getBrandColors } from './brand';
+import { DEFAULT_PRIMARY_COLOR, getBrandColors } from './brand';
 import { slugify } from './slug';
 
-/** Brand color preselected in the create form (a user-chosen value, not a theme token). */
-export const DEFAULT_PRIMARY_COLOR = '#1e3a8a';
+export { DEFAULT_PRIMARY_COLOR };
 
 /** Copy and presentation per tipo, so the template never branches on `tipo === ...`. */
 export const TIPO_META: Record<

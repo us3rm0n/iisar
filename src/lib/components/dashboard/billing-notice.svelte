@@ -40,7 +40,7 @@
 			mismo correo.
 		</p>
 		<div>
-			<Button {href} variant="outline" class="h-11 px-4">
+			<Button {href} variant="outline" class="px-4">
 				<Mail aria-hidden="true" /> Enviar comprobante por email
 			</Button>
 		</div>

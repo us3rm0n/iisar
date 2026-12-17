@@ -67,7 +67,7 @@
 				variant="outline"
 				disabled={disabled || uploading}
 				onclick={() => (value = '')}
-				class="h-11 px-4"><Trash2 aria-hidden="true" /> Quitar</Button
+				class="px-4"><Trash2 aria-hidden="true" /> Quitar</Button
 			>
 		</div>
 	{/if}

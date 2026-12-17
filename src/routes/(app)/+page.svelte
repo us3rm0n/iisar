@@ -83,11 +83,7 @@
 					{data.guide.excerpt || 'Todavía no hay guía editorial de esta provincia.'}
 				</p>
 				<div>
-					<Button
-						href={`/ecuador/${data.guide.provincia.slug}`}
-						variant="outline"
-						class="h-11 px-4"
-					>
+					<Button href={`/ecuador/${data.guide.provincia.slug}`} variant="outline" class="px-4">
 						Ver la guía completa <ArrowRight class="size-4" aria-hidden="true" />
 					</Button>
 				</div>

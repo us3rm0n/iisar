@@ -16,10 +16,16 @@
 	--color-accent-foreground: hsl(var(--accent-foreground));
 	--color-destructive: hsl(var(--destructive));
 	--color-destructive-foreground: hsl(var(--destructive-foreground));
+	--color-primary-deep: hsl(var(--primary-deep));
 	--color-card: hsl(var(--card));
 	--color-card-foreground: hsl(var(--card-foreground));
 	--color-popover: hsl(var(--popover));
 	--color-popover-foreground: hsl(var(--popover-foreground));
+
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
 
 	/* type scale: size, line-height and tracking per step */
 	--text-display: 1.75rem;
@@ -28,6 +34,10 @@
 	--text-title: 1.125rem;
 	--text-title--line-height: 1.5rem;
 	--text-title--letter-spacing: -0.01em;
+	--text-heading: 1.5rem;
+	--text-heading--line-height: 2rem;
+	--text-heading-lg: 1.875rem;
+	--text-heading-lg--line-height: 2.25rem;
 	--text-body: 0.875rem;
 	--text-body--line-height: 1.375rem;
 	--text-body--letter-spacing: 0;
@@ -46,40 +56,19 @@
 	/* Azul marino IISAR (#1e3a8a), el mismo que usan por defecto las páginas de negocio. */
 	--primary: 224 64% 33%;
 	--primary-foreground: 0 0% 98%;
+	--primary-deep: 226 71% 16%;
 	--secondary: 240 4.8% 95.9%;
 	--secondary-foreground: 240 5.9% 10%;
 	--muted: 240 4.8% 95.9%;
 	--muted-foreground: 240 3.8% 44%;
 	--accent: 240 4.8% 95.9%;
 	--accent-foreground: 240 5.9% 10%;
-	--destructive: 0 84.2% 60.2%;
+	--destructive: 0 72% 46%;
 	--destructive-foreground: 0 0% 98%;
 	--border: 240 5.9% 90%;
 	--input: 240 5.9% 90%;
 	--ring: 224 64% 33%;
 	--radius: 0.5rem;
-}
-
-.dark {
-	--background: 240 10% 3.9%;
-	--foreground: 0 0% 98%;
-	--card: 240 10% 3.9%;
-	--card-foreground: 0 0% 98%;
-	--popover: 240 10% 3.9%;
-	--popover-foreground: 0 0% 98%;
-	--primary: 0 0% 98%;
-	--primary-foreground: 240 5.9% 10%;
-	--secondary: 240 3.7% 15.9%;
-	--secondary-foreground: 0 0% 98%;
-	--muted: 240 3.7% 15.9%;
-	--muted-foreground: 240 5% 64.9%;
-	--accent: 240 3.7% 15.9%;
-	--accent-foreground: 0 0% 98%;
-	--destructive: 0 62.8% 30.6%;
-	--destructive-foreground: 0 0% 98%;
-	--border: 240 3.7% 15.9%;
-	--input: 240 3.7% 15.9%;
-	--ring: 240 4.9% 83.9%;
 }
 
 * {

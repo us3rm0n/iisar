@@ -30,7 +30,7 @@
 		{/if}
 		<div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3">
 			{#if product.precio_estimado}
-				<p class="text-2xl font-bold tracking-tight">
+				<p class="text-heading font-bold tracking-tight">
 					${Number(product.precio_estimado).toFixed(2)}
 					<span class="text-caption font-normal text-muted-foreground">{product.moneda}</span>
 				</p>

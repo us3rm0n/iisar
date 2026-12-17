@@ -39,7 +39,7 @@
 			{disabled}
 			onclick={() => onedit(item)}
 			aria-label="Editar {item.nombre}"
-			class="h-11 px-4"><Pencil aria-hidden="true" /> Editar</Button
+			class="px-4"><Pencil aria-hidden="true" /> Editar</Button
 		>
 		<Button
 			type="button"
@@ -47,7 +47,7 @@
 			{disabled}
 			onclick={() => ondelete(item)}
 			aria-label="Eliminar {item.nombre}"
-			class="h-11 px-4"><Trash2 aria-hidden="true" /> Eliminar</Button
+			class="px-4"><Trash2 aria-hidden="true" /> Eliminar</Button
 		>
 	</div>
 </li>

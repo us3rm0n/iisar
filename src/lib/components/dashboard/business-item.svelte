@@ -71,8 +71,8 @@
 			variant="outline"
 			onclick={() => onedit(business)}
 			aria-label="Editar {business.nombre}"
-			class="h-11 px-4"><Pencil aria-hidden="true" /> Editar</Button
+			class="px-4"><Pencil aria-hidden="true" /> Editar</Button
 		>
-		<Button href="/negocio/{business.slug}" variant="outline" class="h-11 px-4">Ver</Button>
+		<Button href="/negocio/{business.slug}" variant="outline" class="px-4">Ver</Button>
 	</div>
 </li>

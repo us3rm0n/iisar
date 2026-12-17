@@ -35,7 +35,7 @@
 	>
 		{#snippet actions()}
 			{#if dashboard.user}
-				<Button variant="ghost" onclick={logout} class="h-11 px-4"
+				<Button variant="ghost" onclick={logout} class="px-4"
 					><LogOut aria-hidden="true" /> Salir</Button
 				>
 			{/if}
@@ -56,7 +56,7 @@
 				<Button href="/auth/register" variant="pill"
 					><Plus aria-hidden="true" /> Crear cuenta</Button
 				>
-				<Button href="/auth/login" variant="outline" class="h-11 px-4">Iniciar sesión</Button>
+				<Button href="/auth/login" variant="outline" class="px-4">Iniciar sesión</Button>
 			</CardContent>
 		</Card>
 	{:else}

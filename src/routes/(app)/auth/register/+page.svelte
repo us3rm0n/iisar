@@ -89,7 +89,7 @@
 
 	<div class="flex flex-col gap-2 border-t border-border pt-6">
 		<p class="text-center text-body text-muted-foreground">¿Ya tienes cuenta?</p>
-		<Button href="/auth/login" variant="outline" class="h-11 w-full">
+		<Button href="/auth/login" variant="outline" class="w-full">
 			<LogIn /> Iniciar sesión
 		</Button>
 	</div>

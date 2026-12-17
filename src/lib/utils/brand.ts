@@ -1,12 +1,15 @@
+/** Azul marino IISAR: color de marca por defecto (formulario y negocios sin color). */
+export const DEFAULT_PRIMARY_COLOR = '#1e3a8a';
+
 export const BRAND_FALLBACK = {
-	primary: '#18181b',
+	primary: DEFAULT_PRIMARY_COLOR,
 	accent: '#fafafa'
 } as const;
 
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 
 /**
- * Normaliza colores de `businesses.primary_color/accent_color` con fallback zinc.
+ * Normaliza colores de `businesses.primary_color/accent_color` con fallback navy.
  * Cualquier valor que no sea `#rrggbb` (mismo formato que exige el check de la DB) usa el fallback.
  */
 export function getBrandColors(business: {

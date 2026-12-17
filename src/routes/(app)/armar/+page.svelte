@@ -150,14 +150,14 @@
 
 <div class="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
 	<header
-		class="rounded-3xl bg-linear-to-br from-primary to-blue-950 px-5 py-7 text-primary-foreground shadow-lg sm:px-8 sm:py-10"
+		class="rounded-3xl bg-linear-to-br from-primary to-primary-deep px-5 py-7 text-primary-foreground shadow-lg sm:px-8 sm:py-10"
 	>
 		<p
 			class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-caption font-semibold"
 		>
 			<Sparkles class="size-3.5" aria-hidden="true" /> Con inteligencia artificial
 		</p>
-		<h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Arma tu página</h1>
+		<h1 class="mt-3 text-heading-lg font-extrabold tracking-tight sm:text-4xl">Arma tu página</h1>
 		<p class="mt-2 max-w-lg text-base text-primary-foreground/85">
 			Sube fotos de lo que haces, cuéntanos en dos frases y te la entregamos lista.
 		</p>
@@ -190,7 +190,7 @@
 				<p class="text-body">Crea tu cuenta gratis para armar tu página.</p>
 				<div class="flex flex-wrap gap-2">
 					<Button href="/auth/register" variant="pill">Crear cuenta</Button>
-					<Button href="/auth/login" variant="outline" class="h-11 px-4">Iniciar sesión</Button>
+					<Button href="/auth/login" variant="outline" class="px-4">Iniciar sesión</Button>
 				</div>
 			</CardContent>
 		</Card>
@@ -439,7 +439,7 @@
 			</Button>
 			<Button
 				variant="outline"
-				class="h-11 px-4"
+				class="px-4"
 				disabled={publicando}
 				onclick={() => (estado = 'inicio')}
 			>
@@ -452,7 +452,7 @@
 				<span class="flex size-16 items-center justify-center rounded-full bg-primary/10">
 					<PartyPopper class="size-8 text-primary" aria-hidden="true" />
 				</span>
-				<p class="text-2xl font-bold tracking-tight">¡Tu página ya está publicada!</p>
+				<p class="text-heading font-bold tracking-tight">¡Tu página ya está publicada!</p>
 				<p class="text-base text-muted-foreground">Tienes 7 días de prueba gratis.</p>
 				{#if pendientes.length}
 					<p class="text-body">
@@ -461,7 +461,7 @@
 				{/if}
 				<div class="mt-2 flex flex-wrap justify-center gap-2">
 					<Button href="/negocio/{slug}" variant="pill">Ver mi página</Button>
-					<Button href="/dashboard" variant="outline" class="h-11 rounded-full px-5"
+					<Button href="/dashboard" variant="outline" class="rounded-full px-5"
 						>Ir a mi panel</Button
 					>
 				</div>

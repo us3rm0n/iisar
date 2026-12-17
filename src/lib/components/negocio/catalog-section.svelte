@@ -22,7 +22,10 @@
 
 <section id="catalogo" class="scroll-mt-16 bg-primary/5" aria-labelledby="catalogo-heading">
 	<div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-		<h2 id="catalogo-heading" class="text-center text-2xl font-bold tracking-tight sm:text-3xl">
+		<h2
+			id="catalogo-heading"
+			class="text-center text-heading font-bold tracking-tight sm:text-heading-lg"
+		>
 			<!-- Espacio duro: el conteo nunca queda solo en su línea. -->
 			{title}&nbsp;<span class="text-body font-normal whitespace-nowrap text-muted-foreground"
 				>· {products.length}</span

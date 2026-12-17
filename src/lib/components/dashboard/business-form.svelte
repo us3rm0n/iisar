@@ -97,7 +97,7 @@
 							variant={form.tipo === tipo ? 'default' : 'outline'}
 							aria-pressed={form.tipo === tipo}
 							onclick={() => (form.tipo = tipo)}
-							class="h-11 px-4">{tipoLabel(tipo)}</Button
+							class="px-4">{tipoLabel(tipo)}</Button
 						>
 					{/each}
 					<span class="text-caption text-muted-foreground">{meta.hint}</span>

@@ -13,7 +13,7 @@
 			aria-hidden="true"
 			class="pointer-events-none absolute -top-24 -right-16 -z-10 size-72 rounded-full bg-white/25 blur-3xl"
 		></div>
-		<h2 id="cta-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">
+		<h2 id="cta-heading" class="text-heading font-bold tracking-tight sm:text-heading-lg">
 			¿Listo para consultarnos?
 		</h2>
 		<p class="mx-auto mt-3 max-w-xl text-base">

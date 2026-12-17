@@ -114,10 +114,10 @@
 		<PageHeader title="Admin" />
 		{#if access === 'signed-out'}
 			<p class="text-body text-muted-foreground">Necesitas iniciar sesión para ver esta página.</p>
-			<Button href="/auth/login" variant="pill" class="min-h-11">Iniciar sesión</Button>
+			<Button href="/auth/login" variant="pill">Iniciar sesión</Button>
 		{:else}
 			<p class="text-body text-muted-foreground">No tienes permiso para ver esta página.</p>
-			<Button href="/" variant="pill" class="min-h-11">Volver al inicio</Button>
+			<Button href="/" variant="pill">Volver al inicio</Button>
 		{/if}
 	</div>
 {/if}

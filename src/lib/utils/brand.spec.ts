@@ -32,9 +32,9 @@ describe('brandCssVars', () => {
 		expect(style).toContain('--ring:');
 	});
 
-	it('falls back to the zinc brand when the business has no colors', () => {
+	it('falls back to the navy brand when the business has no colors', () => {
 		const style = brandCssVars({ primary_color: null, accent_color: null });
-		expect(style).toContain(hexToHslTriplet('#18181b'));
+		expect(style).toContain(hexToHslTriplet('#1e3a8a'));
 	});
 
 	// Tailwind v4 compila `bg-primary` a `var(--color-primary)`, y el `@theme` de

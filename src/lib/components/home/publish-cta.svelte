@@ -5,10 +5,10 @@
 
 <section
 	aria-labelledby="publicar-heading"
-	class="flex flex-col items-start gap-5 rounded-3xl bg-linear-to-br from-primary to-blue-950 p-6 text-primary-foreground shadow-lg sm:flex-row sm:items-center sm:justify-between sm:p-8"
+	class="flex flex-col items-start gap-5 rounded-3xl bg-linear-to-br from-primary to-primary-deep p-6 text-primary-foreground shadow-lg sm:flex-row sm:items-center sm:justify-between sm:p-8"
 >
 	<div>
-		<h2 id="publicar-heading" class="text-2xl font-bold tracking-tight">¿Tienes un negocio?</h2>
+		<h2 id="publicar-heading" class="text-heading font-bold tracking-tight">¿Tienes un negocio?</h2>
 		<p class="mt-1 max-w-md text-base text-primary-foreground/85">
 			Sube unas fotos, cuéntanos qué haces y la inteligencia artificial arma tu página.
 		</p>

@@ -13,7 +13,10 @@
 
 <section class="bg-primary/5" aria-labelledby="horario-heading">
 	<div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-		<h2 id="horario-heading" class="text-center text-2xl font-bold tracking-tight sm:text-3xl">
+		<h2
+			id="horario-heading"
+			class="text-center text-heading font-bold tracking-tight sm:text-heading-lg"
+		>
 			Horario y condiciones
 		</h2>
 		<div

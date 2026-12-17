@@ -81,7 +81,7 @@
 				<Button
 					bind:ref={searchButton}
 					variant="ghost"
-					class="relative h-11 min-w-11 px-3"
+					class="relative min-w-11 px-3"
 					aria-expanded={searchOpen}
 					aria-controls={PANEL_ID}
 					onclick={() => (searchOpen = !searchOpen)}
@@ -104,7 +104,7 @@
 					aria-current={page.url.pathname === item.href ? 'page' : undefined}
 					data-sveltekit-reload={isContentHref(item.href) ? undefined : ''}
 					variant={item.primary ? 'pill' : 'ghost'}
-					class={item.primary ? 'px-4' : 'h-11 min-w-11 px-3'}
+					class={item.primary ? 'px-4' : 'min-w-11 px-3'}
 				>
 					<Icon />
 					{#if item.shortLabel}
@@ -116,7 +116,7 @@
 				</Button>
 			{/each}
 			{#if session.user}
-				<Button variant="ghost" class="h-11 min-w-11 px-3" onclick={session.logout}>
+				<Button variant="ghost" class="min-w-11 px-3" onclick={session.logout}>
 					<LogOut />
 					<span class="sr-only md:not-sr-only">Salir</span>
 				</Button>

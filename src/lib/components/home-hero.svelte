@@ -123,10 +123,10 @@
 <div class="mb-8 flex flex-col items-center gap-4">
 	<!-- Sin overflow-hidden: la lista de sugerencias sobresale del panel. -->
 	<div
-		class="flex w-full flex-col items-center gap-4 rounded-3xl bg-linear-to-br from-primary to-blue-950 px-4 py-9 text-center text-primary-foreground shadow-lg sm:px-8 sm:py-14"
+		class="flex w-full flex-col items-center gap-4 rounded-3xl bg-linear-to-br from-primary to-primary-deep px-4 py-9 text-center text-primary-foreground shadow-lg sm:px-8 sm:py-14"
 	>
 		<h1
-			class="max-w-2xl text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl"
+			class="max-w-2xl text-heading-lg leading-tight font-extrabold tracking-tight text-balance sm:text-5xl"
 		>
 			Encuentra productos y servicios de Ecuador
 		</h1>

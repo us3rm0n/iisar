@@ -190,7 +190,7 @@
 				</Button>
 				<Button
 					variant="outline"
-					class="h-11 px-6"
+					class="px-6"
 					disabled={saving}
 					onclick={() => (confirmingEmpty = false)}
 				>
@@ -207,9 +207,7 @@
 					<Check aria-hidden="true" /> Guardar
 				{/if}
 			</Button>
-			<Button variant="outline" class="h-11 px-6" disabled={saving} onclick={oncancel}>
-				Cancelar
-			</Button>
+			<Button variant="outline" class="px-6" disabled={saving} onclick={oncancel}>Cancelar</Button>
 		</div>
 	{/if}
 </section>

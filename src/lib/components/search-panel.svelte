@@ -249,7 +249,7 @@
 			<Button type="submit" variant="pill" class="flex-1 sm:flex-none">
 				<Search class="size-4" aria-hidden="true" /> Buscar
 			</Button>
-			<Button type="button" variant="outline" class="h-11 px-4" onclick={clear}>Limpiar</Button>
+			<Button type="button" variant="outline" class="px-4" onclick={clear}>Limpiar</Button>
 		</div>
 	</form>
 </div>

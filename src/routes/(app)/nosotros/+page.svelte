@@ -107,5 +107,5 @@
 		</p>
 	</div>
 
-	<Button href="/contacto" size="lg" class="h-11 px-4">Escríbenos</Button>
+	<Button href="/contacto" size="lg" class="px-4">Escríbenos</Button>
 </div>

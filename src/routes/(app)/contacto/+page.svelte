@@ -22,7 +22,7 @@
 	/>
 
 	<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-		<Button href="mailto:{site.contactEmail}" size="lg" class="h-11 px-4">
+		<Button href="mailto:{site.contactEmail}" size="lg" class="px-4">
 			<Mail aria-hidden="true" />
 			{site.contactEmail}
 		</Button>

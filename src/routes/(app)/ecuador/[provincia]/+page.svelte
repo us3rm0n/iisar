@@ -61,7 +61,7 @@
 	<ProvinceHero class="mb-6" nombre={provincia.nombre} region={provincia.region}>
 		{#snippet actions()}
 			{#if canEdit && !editing}
-				<Button variant="outline" class="h-11 px-4" onclick={() => (editing = true)}>
+				<Button variant="outline" class="px-4" onclick={() => (editing = true)}>
 					<Pencil aria-hidden="true" />
 					{data.body === '' ? 'Agregar contenido' : 'Editar contenido'}
 				</Button>
