@@ -51,3 +51,8 @@ logs
 .atl/
 .codegraph/
 odd/
+
+# Datos de personas y borradores que no van al repositorio
+supabase/data/mia-jara.sql
+docs/entrega.md
+docs/superpowers/specs/2026-12-05-skeletons-carga-design.md
