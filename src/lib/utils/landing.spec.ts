@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
 	businessBlurb,
 	catalogTitle,
+	contactCopy,
 	heroEyebrow,
 	landingTitle,
 	locationLabel,
@@ -14,6 +15,19 @@ describe('catalogTitle', () => {
 		expect(catalogTitle('artista')).toBe('Servicios');
 		expect(catalogTitle('lugar')).toBe('Servicios y experiencias');
 		expect(catalogTitle('negocio')).toBe('Productos y servicios');
+	});
+});
+
+describe('contactCopy', () => {
+	it('invites to hire a presentation for artists, without gendered or delivery wording', () => {
+		const { title, text } = contactCopy('artista');
+		expect(title).toBe('¿Quieres contratar una presentación?');
+		expect(text).not.toMatch(/entrega|escríbenos|nos/i);
+	});
+
+	it('keeps the quote wording for businesses and places', () => {
+		expect(contactCopy('negocio').title).toBe('¿Listo para consultarnos?');
+		expect(contactCopy('lugar')).toEqual(contactCopy('negocio'));
 	});
 });
 

@@ -15,6 +15,20 @@ export function catalogTitle(tipo: BusinessTipo): string {
 	return 'Productos y servicios';
 }
 
+/** Closing call to action: an artist is hired for an event, a business is asked for a quote. */
+export function contactCopy(tipo: BusinessTipo): { title: string; text: string } {
+	if (tipo === 'artista') {
+		return {
+			title: '¿Quieres contratar una presentación?',
+			text: 'Escríbele por WhatsApp y confirma fecha, lugar y precio.'
+		};
+	}
+	return {
+		title: '¿Listo para consultarnos?',
+		text: 'Escríbenos y te contamos disponibilidad, precios y tiempos de entrega.'
+	};
+}
+
 /** "Macas, Morona Santiago", built only from what the business has loaded. */
 export function locationLabel(
 	ciudad: string | null | undefined,

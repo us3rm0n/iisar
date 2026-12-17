@@ -93,7 +93,7 @@
 			{#if steps.length}<StepsSection {steps} />{/if}
 			{#if highlights.length}<HighlightsBand {highlights} />{/if}
 			{#if hasHoursOrTerms}<HoursSection {horario} {condiciones} />{/if}
-			{#if whatsapp}<ContactCta {whatsapp} {location} />{/if}
+			{#if whatsapp}<ContactCta tipo={business.tipo} {whatsapp} {location} />{/if}
 		</div>
 	</main>
 
