@@ -156,7 +156,7 @@
 					aria-expanded={suggesting}
 					aria-controls={listId}
 					aria-activedescendant={activeId}
-					class="h-11 w-full rounded-lg border border-input bg-background pr-3 pl-9 text-body text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+					class="h-11 w-full rounded-lg border border-input bg-background pr-3 pl-9 text-lead text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-body"
 				/>
 			</div>
 			{#if suggesting}

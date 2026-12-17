@@ -130,7 +130,7 @@
 		>
 			Encuentra productos y servicios de Ecuador
 		</h1>
-		<p class="max-w-md text-base text-primary-foreground/85">
+		<p class="max-w-md text-lead text-primary-foreground/85">
 			Negocios locales a un mensaje de WhatsApp.
 		</p>
 
@@ -164,7 +164,7 @@
 						aria-autocomplete="list"
 						aria-controls={suggesting ? LIST_ID : undefined}
 						aria-activedescendant={activeId}
-						class="h-11 w-full rounded-full border-0 bg-transparent pr-3 pl-10 text-body text-foreground outline-none placeholder:text-muted-foreground"
+						class="h-11 w-full rounded-full border-0 bg-transparent pr-3 pl-10 text-lead text-foreground outline-none placeholder:text-muted-foreground sm:text-body"
 					/>
 				</div>
 

@@ -49,7 +49,7 @@
 			>
 				{nombre}
 			</h1>
-			<p class="mt-4 max-w-xl text-base leading-relaxed sm:text-lg">{blurb}</p>
+			<p class="mt-4 max-w-xl text-lead leading-relaxed sm:text-lg">{blurb}</p>
 			{#if whatsapp || tel}
 				<div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
 					{#if whatsapp}
@@ -57,7 +57,7 @@
 							href={whatsapp}
 							tone="inverse"
 							icon={MessageCircle}
-							class="h-12 px-6 text-base shadow-lg">Contactar por WhatsApp</LandingButton
+							class="h-12 px-6 text-lead shadow-lg">Contactar por WhatsApp</LandingButton
 						>
 					{/if}
 					{#if tel}
@@ -65,7 +65,7 @@
 							href={tel}
 							tone="inverse-outline"
 							icon={Phone}
-							class="h-12 px-6 text-base">Llamar</LandingButton
+							class="h-12 px-6 text-lead">Llamar</LandingButton
 						>
 					{/if}
 				</div>

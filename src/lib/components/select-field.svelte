@@ -36,7 +36,7 @@
 		<select
 			{id}
 			bind:value
-			class="h-11 w-full appearance-none rounded-lg border border-input bg-background pr-9 pl-3 text-body text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+			class="h-11 w-full appearance-none rounded-lg border border-input bg-background pr-9 pl-3 text-lead text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-body"
 			{...restProps}
 		>
 			{@render children()}

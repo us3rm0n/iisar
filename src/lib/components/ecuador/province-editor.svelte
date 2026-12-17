@@ -130,7 +130,7 @@
 				aria-describedby="province-help province-count"
 				aria-invalid={!validation.ok}
 				spellcheck="true"
-				class="min-h-80 w-full rounded-lg border border-input bg-transparent p-3 text-body outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive lg:min-h-96 dark:bg-input/30"
+				class="min-h-80 w-full rounded-lg border border-input bg-transparent p-3 text-lead outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive sm:text-body lg:min-h-96 dark:bg-input/30"
 			></textarea>
 			<p id="province-help" class="text-caption text-muted-foreground">
 				Usa ### para los títulos y [texto](https://…) para los enlaces.

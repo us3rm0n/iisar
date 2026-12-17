@@ -84,7 +84,7 @@
 				<Card class="h-full">
 					<CardContent class="flex flex-col gap-2">
 						<pilar.icon class="size-5 text-muted-foreground" aria-hidden="true" />
-						<CardTitle class="text-base">{pilar.title}</CardTitle>
+						<CardTitle class="text-lead">{pilar.title}</CardTitle>
 						<CardDescription>{pilar.description}</CardDescription>
 					</CardContent>
 				</Card>

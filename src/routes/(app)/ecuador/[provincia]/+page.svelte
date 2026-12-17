@@ -136,7 +136,7 @@
 			<Card class="py-10 text-center">
 				<CardContent class="flex flex-col items-center gap-3">
 					<PackageOpen class="size-10 text-muted-foreground" aria-hidden="true" />
-					<CardTitle class="text-base">Sin registros aún</CardTitle>
+					<CardTitle class="text-lead">Sin registros aún</CardTitle>
 					<CardDescription
 						>Nadie ha registrado un negocio, artista o lugar en {provincia.nombre} todavía.</CardDescription
 					>

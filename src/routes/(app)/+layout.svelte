@@ -150,14 +150,14 @@
 						<a
 							href={item.href}
 							data-sveltekit-reload={isContentHref(item.href) ? undefined : ''}
-							class="inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+							class="inline-flex min-h-11 items-center text-body text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
 							>{item.label}</a
 						>
 					</li>
 				{/each}
 			</ul>
 		</nav>
-		<p class="text-sm text-muted-foreground">
+		<p class="text-body text-muted-foreground">
 			© {new Date().getFullYear()} iisar — Directorio de negocios
 		</p>
 	</div>

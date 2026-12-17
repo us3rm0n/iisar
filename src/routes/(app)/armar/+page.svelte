@@ -33,7 +33,7 @@
 	];
 	const ETAPAS = ['Cuéntanos', 'Revisa', 'Publica'];
 	const CAMPO =
-		'w-full rounded-lg border border-input bg-background px-3 py-2 text-body outline-none focus-visible:ring-3 focus-visible:ring-ring/50';
+		'w-full rounded-lg border border-input bg-background px-3 py-2 text-lead outline-none sm:text-body focus-visible:ring-3 focus-visible:ring-ring/50';
 
 	let estado = $state<
 		'cargando' | 'sin-sesion' | 'ya-tiene' | 'inicio' | 'trabajando' | 'revisar' | 'listo'
@@ -158,7 +158,7 @@
 			<Sparkles class="size-3.5" aria-hidden="true" /> Con inteligencia artificial
 		</p>
 		<h1 class="mt-3 text-heading-lg font-extrabold tracking-tight sm:text-4xl">Arma tu página</h1>
-		<p class="mt-2 max-w-lg text-base text-primary-foreground/85">
+		<p class="mt-2 max-w-lg text-lead text-primary-foreground/85">
 			Sube fotos de lo que haces, cuéntanos en dos frases y te la entregamos lista.
 		</p>
 		<ol class="mt-6 grid grid-cols-3 gap-2" aria-label="Etapas">
@@ -222,7 +222,7 @@
 						<span class="flex size-12 items-center justify-center rounded-full bg-primary/10">
 							<ImagePlus class="size-6 text-primary" aria-hidden="true" />
 						</span>
-						<span class="text-base font-semibold text-primary">Elegir fotos</span>
+						<span class="text-lead font-semibold text-primary">Elegir fotos</span>
 						<span class="text-caption text-muted-foreground">
 							Hasta {MAX_FOTOS}. También puedes arrastrarlas aquí.
 						</span>
@@ -265,7 +265,7 @@
 						rows="4"
 						maxlength={MAX_TEXTO}
 						placeholder="Ej: Soy Rosa, coso uniformes y hago arreglos en Macas. Atiendo de lunes a sábado. Mi WhatsApp es 099 123 4567."
-						class="{CAMPO} rounded-2xl p-4 text-base"></textarea>
+						class="{CAMPO} rounded-2xl p-4 text-lead"></textarea>
 					<p class="text-caption text-muted-foreground">
 						Incluye tu WhatsApp y tu horario si quieres que aparezcan. Tus fotos y tu texto se
 						envían a un servicio externo de inteligencia artificial para analizarlos.
@@ -275,7 +275,7 @@
 					variant="pill"
 					onclick={armar}
 					disabled={!fotos.length || !texto.trim()}
-					class="h-12 w-full text-base shadow-md"
+					class="h-12 w-full text-lead shadow-md"
 				>
 					<Sparkles aria-hidden="true" /> Armar mi página
 				</Button>
@@ -303,7 +303,7 @@
 								<agente.icono class="size-5" aria-hidden="true" />
 							</span>
 							<span class="flex-1">
-								<strong class="block text-base">{agente.nombre}</strong>
+								<strong class="block text-lead">{agente.nombre}</strong>
 								<span class="text-body text-muted-foreground">{agente.tarea}</span>
 							</span>
 							{#if i < pasoActual}
@@ -453,7 +453,7 @@
 					<PartyPopper class="size-8 text-primary" aria-hidden="true" />
 				</span>
 				<p class="text-heading font-bold tracking-tight">¡Tu página ya está publicada!</p>
-				<p class="text-base text-muted-foreground">Tienes 7 días de prueba gratis.</p>
+				<p class="text-lead text-muted-foreground">Tienes 7 días de prueba gratis.</p>
 				{#if pendientes.length}
 					<p class="text-body">
 						No pudimos guardar: {pendientes.join(', ')}. Revísalo en tu panel.

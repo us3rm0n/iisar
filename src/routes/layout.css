@@ -38,6 +38,8 @@
 	--text-heading--line-height: 2rem;
 	--text-heading-lg: 1.875rem;
 	--text-heading-lg--line-height: 2.25rem;
+	--text-lead: 1rem;
+	--text-lead--line-height: 1.5rem;
 	--text-body: 0.875rem;
 	--text-body--line-height: 1.375rem;
 	--text-body--letter-spacing: 0;
@@ -170,14 +172,15 @@ body {
 	}
 }
 
-/* Visitors who ask their system for less motion get instant state changes. */
+/* Visitors who ask their system for less motion get no movement; color and opacity
+   changes still fade, so hover, focus and state feedback stay visible. */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
 	*::after {
-		transition-duration: 0.01ms !important;
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
 		scroll-behavior: auto !important;
+		transition-property: color, background-color, border-color, opacity, box-shadow !important;
 	}
 }

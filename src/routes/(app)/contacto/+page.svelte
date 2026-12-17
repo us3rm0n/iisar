@@ -32,7 +32,7 @@
 		<li>
 			<Card class="h-full">
 				<CardContent class="flex flex-col gap-2">
-					<CardTitle class="flex items-center gap-2 text-base">
+					<CardTitle class="flex items-center gap-2 text-lead">
 						<Mail class="size-4" aria-hidden="true" /> Correo
 					</CardTitle>
 					<CardDescription>
@@ -45,7 +45,7 @@
 		<li>
 			<Card class="h-full">
 				<CardContent class="flex flex-col gap-2">
-					<CardTitle class="flex items-center gap-2 text-base">
+					<CardTitle class="flex items-center gap-2 text-lead">
 						<MapPin class="size-4" aria-hidden="true" /> Domicilio
 					</CardTitle>
 					<CardDescription>
